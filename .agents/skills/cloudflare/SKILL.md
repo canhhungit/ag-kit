@@ -1,7 +1,7 @@
 ---
 name: cloudflare
-description: Discover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or documentation. Also use when a Cloudflare-proxied site shows a Cloudflare error page, a `52x` status, a 1xxx error code, or a Cloudflare `403`, to decide whether to fix Cloudflare configuration or the origin.
-when_to_use: "Discover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or documentation. Also use when a Cloudflare-proxied site shows a Cloudflare error page, a `52x` status, a 1xxx error code, or a Cloudflare `403`, to decide whether to fix Cloudflare configuration or the origin."
+description: "Choose and configure Cloudflare products (Workers, R2, D1, KV, Queues, WAF, Tunnels, AI Gateway) and diagnose Cloudflare 52x/403 errors."
+when_to_use: "When architecting on Cloudflare Workers/R2/D1/KV/WAF or troubleshooting Cloudflare proxy/edge errors."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

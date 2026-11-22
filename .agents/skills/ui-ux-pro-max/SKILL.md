@@ -1,7 +1,7 @@
 ---
 name: ui-ux-pro-max
-description: "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 130 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks."
-when_to_use: "When designing, building, reviewing, or fixing UI/UX interfaces, design systems, color palettes, typography, charts, accessibility, or stack-specific frontend components."
+description: "Searchable UI/UX design intelligence CLI (search.py): design systems, styles, palettes, font pairings, charts, and 22 stack guides."
+when_to_use: "When starting a new UI or choosing visual styles, palettes, typography, charts, or stack-specific UI guidelines via search.py."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

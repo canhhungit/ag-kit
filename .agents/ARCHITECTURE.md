@@ -9,7 +9,7 @@
 AG Kit is a modular Antigravity workspace system consisting of:
 
 - **20 Specialist Agents** — role-based AI personas and orchestration roles;
-- **126 Skills** — domain knowledge modules with progressive conditional loading;
+- **108 Skills** — domain knowledge modules with progressive conditional loading;
 - **13 Workflows** — slash-command procedures;
 - **7 Rules** — workspace routing, coding, security, design, and quick-reference constraints;
 - **Antigravity runtime layer** — contract, native hook, MCP helper, plugin builder, Doctor, schemas, and tests.
@@ -52,7 +52,7 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── manifest.lock.json        # Generated integrity lock
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
 ├── agent/                    # 20 specialist role definitions
-├── skills/                   # 126 progressive skills
+├── skills/                   # 108 progressive skills
 ├── workflows/                # 13 slash-command procedures
 ├── rules/                    # 7 workspace constraints
 ├── memory/                   # Persistent project context
@@ -122,7 +122,7 @@ Specialist AI personas for different domains.
 
 ---
 
-## 🧩 Skills (126)
+## 🧩 Skills (108)
 
 Modular knowledge domains that agents can load on-demand based on task context. Each skill has a `when_to_use` frontmatter field for conditional/intelligent loading.
 
@@ -150,10 +150,6 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `nestjs-fastify`        | NestJS 11, Fastify, Mongoose, Pino |
 | `typescript-advanced-types` | Generics, conditional/mapped types |
 | `error-handling-patterns` | Result types, propagation, resilience |
-| `golang-pro`            | Idiomatic Go, interfaces, testing |
-| `typescript-pro`        | TypeScript strict patterns & tooling |
-| `modern-javascript-patterns` | Modern ES2023+ JS patterns  |
-| `async-python-patterns` | AsyncIO, concurrency in Python   |
 | `fastapi-pro`           | FastAPI async APIs, Pydantic v2  |
 | `graphql-architect`     | GraphQL schemas, federation      |
 | `openapi-spec-generation` | OpenAPI 3.1 specs & contracts  |
@@ -167,16 +163,13 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 
 | Skill             | Description                 |
 | ----------------- | --------------------------- |
+| `database-design`         | Schema design, optimization              |
 | `redis-core`              | Redis data structures, streams & pub/sub |
 | `redis-search`            | RediSearch indexing & vector queries   |
-| `redis-semantic-cache`    | LLM semantic caching with Redis        |
 | `supabase-postgres-best-practices` | Supabase Postgres, RLS & performance |
 | `data-migration-zero-downtime` | Expand-contract, online index |
 | `sql-optimization-patterns` | SQL EXPLAIN, indexing, N+1 fixes |
-| `postgresql`            | PostgreSQL internals, tuning     |
-| `sql-pro`               | Advanced SQL, CTEs, window funcs |
 | `airflow-dag-patterns`  | Apache Airflow DAGs & pipelines  |
-| `dbt-transformation-patterns` | dbt models, tests, analytics |
 
 ### Cloud & Infrastructure
 
@@ -195,14 +188,11 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `prometheus-configuration` | Prometheus scrape, rules, alerts |
 | `grafana-dashboards`    | Grafana dashboards & PromQL      |
 | `incident-responder`    | Incident triage & runbooks       |
-| `postmortem-writing`    | Blameless incident postmortems   |
-| `observability-slo`     | SLIs, SLOs, error budgets        |
 | `ci-cd-quality-gates`   | Automated CI/CD quality gates    |
 | `shipping-launch-checklist` | Pre-launch production checklist |
 | `cloudflare`              | Cloudflare Workers, R2, D1, KV, WAF    |
 | `durable-objects`         | Stateful coordination on Cloudflare    |
 | `nextjs-on-cloudflare`    | Deploying Next.js on Cloudflare Workers |
-| `azure-cost-optimization` | Azure resource rightsizing & savings   |
 
 ### Testing & Quality
 
@@ -210,12 +200,10 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | ----------------------- | ------------------------ |
 | `testing-patterns`      | Jest, Vitest, strategies |
 | `webapp-testing`        | E2E, Playwright          |
-| `agent-browser`         | AI browser automation CLI |
 | `tdd-workflow`          | Test-driven development  |
 | `code-review-checklist` | Code review standards    |
 | `sonar-code-quality`    | SonarQube gates, split files, reuse |
 | `doubt-driven-review`   | Adversarial code & edge-case review |
-| `design-smell-review`   | Architectural & design smell review |
 | `test-failure-triage`   | Systematic test failure diagnosis |
 | `lint-and-validate`     | Linting, validation      |
 
@@ -240,7 +228,6 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `architecture`  | System design patterns     |
 | `architecture-decision-records` | ADR trade-offs & records |
 | `microservices-patterns` | Service boundaries, resilience  |
-| `cqrs-implementation`   | Command/Query separation         |
 | `event-sourcing-architect` | Event stores, projections     |
 | `saga-orchestration`    | Distributed transactions & sagas |
 | `monorepo-architect`    | Monorepo workspaces & caching    |
@@ -248,7 +235,6 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `prompt-engineering-patterns` | Prompt design, evals, few-shot |
 | `plan-writing`  | Task planning, breakdown   |
 | `brainstorming` | Socratic questioning       |
-| `clarify-underspecified` | Clarify ambiguous requirements |
 | `spec-driven-development` | Lock spec before implementation |
 
 ### Mobile
@@ -257,7 +243,6 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | --------------- | --------------------- |
 | `mobile-design` | Mobile UI/UX patterns |
 | `vercel-react-native-skills` | React Native & Expo best practices |
-| `sleek-design-mobile-apps` | Sleek mobile app UI design |
 
 ### Game Development
 
@@ -437,7 +422,7 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | Metric              | Value                             |
 | ------------------- | --------------------------------- |
 | **Total Agents**    | 20 (1 major upgrade in 2026.5.13) |
-| **Total Skills**    | 126                                |
+| **Total Skills**    | 108                                |
 | **Total Workflows** | 13 (+2 new in 2026.5.13)          |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |

@@ -1,7 +1,7 @@
 ---
 name: rag-implementation
-description: Build Retrieval-Augmented Generation (RAG) systems for LLM applications with vector databases and semantic search. Use when implementing knowledge-grounded AI, building document Q&A systems, or integrating LLMs with external knowledge bases.
-when_to_use: "Build Retrieval-Augmented Generation (RAG) systems for LLM applications with vector databases and semantic search. Use when implementing knowledge-grounded AI, building document Q&A systems, or integrating LLMs with external knowledge bases."
+description: "Retrieval-Augmented Generation (RAG) architecture: chunking, embeddings, hybrid vector+lexical retrieval, reranking, and grounding."
+when_to_use: "When building RAG pipelines, semantic document Q&A, or vector retrieval workflows."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

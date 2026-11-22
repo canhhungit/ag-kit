@@ -1,7 +1,7 @@
 ---
 name: github-actions-templates
-description: Create production-ready GitHub Actions workflows for automated testing, building, and deploying applications. Use when setting up CI/CD with GitHub Actions, automating development workflows, or creating reusable workflow templates.
-when_to_use: "When creating or updating .github/workflows/*.yml for CI/CD testing, Docker builds, matrix runs, or automated deployments."
+description: "Production GitHub Actions CI/CD workflows: testing, Docker builds, caching, matrix runs, OIDC deploy, and SHA-pinned actions."
+when_to_use: "When writing or optimizing .github/workflows/*.yml CI/CD pipelines."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

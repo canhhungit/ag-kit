@@ -62,7 +62,7 @@ Update spec when scope or decisions change; link spec sections in PRs.
 
 ## Related
 
-- `clarify-underspecified` — when spec inputs are missing
+- `brainstorming` — when spec inputs are missing
 - `planning-and-task-breakdown` — after spec is approved
 - `incremental-implementation` — during build
 

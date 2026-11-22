@@ -1,7 +1,7 @@
 ---
 name: prometheus-configuration
-description: Set up Prometheus for comprehensive metric collection, storage, and monitoring of infrastructure and applications. Use when implementing metrics collection, setting up monitoring infrastructure, or configuring alerting systems.
-when_to_use: "Set up Prometheus for comprehensive metric collection, storage, and monitoring of infrastructure and applications. Use when implementing metrics collection, setting up monitoring infrastructure, or configuring alerting systems."
+description: "Prometheus metrics collection & alerting: scrape configs, service discovery, PromQL recording rules, and Alertmanager routing."
+when_to_use: "When configuring Prometheus scraping, PromQL rules, or Alertmanager alert policies."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

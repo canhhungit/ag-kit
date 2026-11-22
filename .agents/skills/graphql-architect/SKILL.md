@@ -1,12 +1,9 @@
 ---
 name: graphql-architect
-description: Master modern GraphQL with federation, performance optimization,
-  and enterprise security. Build scalable schemas, implement advanced caching,
-  and design real-time systems. Use for GraphQL architecture or
-  performance optimization.
+description: "GraphQL API architecture: schema design, Apollo Federation, DataLoader N+1 batching, caching, subscriptions, and query depth security."
 metadata:
   model: opus
-when_to_use: "Master modern GraphQL with federation, performance optimization,"
+when_to_use: "When designing or optimizing GraphQL schemas, resolvers, federation, or GraphQL security."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

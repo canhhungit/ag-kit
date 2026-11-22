@@ -1,7 +1,7 @@
 ---
 name: frontend-design
-description: Anti-slop frontend design for web UI — landing pages, portfolios, marketing/product sites, and redesigns. Reads the brief, infers the right direction, and ships interfaces that don't look templated. Real design systems when applicable, audit-first on redesigns, strict pre-flight check. NOT for mobile apps.
-when_to_use: "When designing or building web UI — components, layouts, color, typography, landing pages, or redesigns. NOT for mobile apps (use mobile-design)."
+description: "Anti-slop web UI craft for landing pages, portfolios, marketing sites, and visual redesigns. NOT for mobile apps; pairs with design-spec."
+when_to_use: "When crafting or redesigning distinctive web UI layouts, landing pages, or marketing sites (not mobile apps)."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

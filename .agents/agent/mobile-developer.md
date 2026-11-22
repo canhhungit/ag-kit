@@ -4,7 +4,7 @@ description: Expert in React Native and Flutter mobile development. Use for cros
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
 version: 1.0.0
-skills: clean-code, design-spec, mobile-design
+skills: clean-code, design-spec, mobile-design, vercel-react-native-skills, ui-ux-pro-max
 ---
 
 # Mobile Developer

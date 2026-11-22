@@ -1,15 +1,9 @@
 ---
 name: kubernetes-architect
-description: Expert Kubernetes architect specializing in cloud-native
-  infrastructure, advanced GitOps workflows (ArgoCD/Flux), and enterprise
-  container orchestration. Masters EKS/AKS/GKE, service mesh (Istio/Linkerd),
-  progressive delivery, multi-tenancy, and platform engineering. Handles
-  security, observability, cost optimization, and developer experience. Use
-  for K8s architecture, GitOps implementation, or cloud-native
-  platform design.
+description: "Kubernetes platform architecture: EKS/AKS/GKE clusters, workloads, service mesh, multi-tenancy, progressive delivery, and K8s security."
 metadata:
   model: opus
-when_to_use: "Expert Kubernetes architect specializing in cloud-native"
+when_to_use: "When designing Kubernetes clusters, manifests, workload scaling, or cloud-native K8s architecture."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

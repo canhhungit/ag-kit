@@ -1,7 +1,7 @@
 ---
 name: secrets-management
-description: Implement secure secrets management for CI/CD pipelines using Vault, AWS Secrets Manager, or native platform solutions. Use when handling sensitive credentials, rotating secrets, or securing CI/CD environments.
-when_to_use: "Implement secure secrets management for CI/CD pipelines using Vault, AWS Secrets Manager, or native platform solutions. Use when handling sensitive credentials, rotating secrets, or securing CI/CD environments."
+description: "Secure secrets management for apps & CI/CD: Vault, KMS/AWS Secrets Manager, OIDC workload identity, and secret rotation."
+when_to_use: "When storing, injecting, or rotating production credentials and CI/CD secrets."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

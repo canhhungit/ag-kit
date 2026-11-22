@@ -1,8 +1,8 @@
 ---
 name: doubt-driven-review
-description: "Adversarial fresh-context review for non-trivial decisions before they stand. Use for production-impacting logic, security-sensitive changes, unfamiliar code, or high-blast-radius architecture choices."
+description: "Adversarial fresh-context review to challenge assumptions, hidden edge cases, and high-blast-radius production or security changes."
 allowed-tools: Read, Glob, Grep
-when_to_use: "Adversarial fresh-context review for non-trivial decisions before they stand. Use for production-impacting logic, security-sensitive changes, unfamiliar code, or high-blast-radius architecture choices."
+when_to_use: "When reviewing high-risk production, security, or architectural changes before merging."
 version: 1.0.0
 ---
 

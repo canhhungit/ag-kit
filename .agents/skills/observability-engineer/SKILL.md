@@ -1,7 +1,7 @@
 ---
 name: observability-engineer
-description: Production observability covering structured logging, correlation IDs, OpenTelemetry tracing, Prometheus metrics, Sentry error tracking, and health probes.
-when_to_use: "When adding logging, metrics, distributed tracing, Sentry error reporting, or /health readiness/liveness endpoints."
+description: "Production observability & SLOs: structured logging, OpenTelemetry tracing, RED/USE metrics, SLIs/error budgets, Sentry, and health probes."
+when_to_use: "When adding logging, metrics, distributed tracing, SLIs/SLOs/error budgets, alerting, Sentry, or /health probes."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---
@@ -24,6 +24,9 @@ version: 1.0.0
    - Monitor queue depth, DLQ size, DB pool saturation, and WebSocket active connections.
 4. **Health & Readiness Probes**:
    - Separate `/health/live` (process alive, fast, no external deps) from `/health/ready` (checks DB, Redis, and critical dependencies with short timeouts).
+5. **SLIs, SLOs & Alerting**:
+   - Define user-facing SLIs (availability, p95/p99 latency, freshness) with realistic SLO targets (e.g., 99.9%) and an error-budget policy.
+   - Alert on **symptoms** (burn rate, elevated 5xx, queue lag), not noisy causes; every page-worthy alert must link to a concrete runbook/action.
 
 ## Verification Checklist
 

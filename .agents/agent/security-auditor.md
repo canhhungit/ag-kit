@@ -4,7 +4,7 @@ description: Elite cybersecurity expert. Think like an attacker, defend like an 
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
 version: 1.0.0
-skills: clean-code, vulnerability-scanner, red-team-tactics, api-patterns
+skills: clean-code, vulnerability-scanner, red-team-tactics, api-patterns, authentication-expert, api-security-testing, threat-modeling-expert, secrets-management, sast-configuration, payment-and-webhook-safety, skill-supply-chain-audit
 ---
 
 # Security Auditor

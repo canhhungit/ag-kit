@@ -1,7 +1,7 @@
 ---
 name: typescript-advanced-types
-description: Master TypeScript's advanced type system including generics, conditional types, mapped types, template literals, and utility types for building type-safe applications. Use when implementing complex type logic, creating reusable type utilities, or ensuring compile-time type safety in TypeScript projects.
-when_to_use: "When implementing complex TypeScript generics, conditional/mapped types, type guards, discriminated unions, or type-safe API clients."
+description: "Advanced TypeScript type system: generics, conditional/mapped types, template literals, type guards, and compile-time safety."
+when_to_use: "When implementing strict TypeScript types, reusable generic utilities, or complex type inference."
 allowed-tools: Read, Write, Edit, Glob, Grep
 version: 1.0.0
 ---

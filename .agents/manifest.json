@@ -6,16 +6,35 @@
       "path": "agent/backend-specialist.md",
       "requires": {
         "skills": {
+          "ai-integration-patterns": "^1.0.0",
           "api-patterns": "^1.0.0",
+          "authentication-expert": "^1.0.0",
           "bash-linux": "^1.0.0",
+          "caching-and-queue-patterns": "^1.0.0",
           "clean-code": "^2.0.0",
           "database-design": "^1.0.0",
+          "error-handling-patterns": "^1.0.0",
+          "event-sourcing-architect": "^1.0.0",
+          "fastapi-pro": "^1.0.0",
+          "go-concurrency-patterns": "^1.0.0",
+          "go-gin-pro": "^1.0.0",
+          "graphql-architect": "^1.0.0",
           "lint-and-validate": "^1.0.0",
           "mcp-builder": "^1.0.0",
+          "microservices-patterns": "^1.0.0",
+          "nestjs-fastify": "^1.0.0",
           "nodejs-best-practices": "^1.0.0",
+          "openapi-spec-generation": "^1.0.0",
+          "payment-and-webhook-safety": "^1.0.0",
           "powershell-windows": "^1.0.0",
+          "prompt-engineering-patterns": "^1.0.0",
           "python-patterns": "^1.0.0",
-          "rust-pro": "^1.0.0"
+          "rag-implementation": "^1.0.0",
+          "realtime-fanout": "^1.0.0",
+          "rust-pro": "^1.0.0",
+          "saga-orchestration": "^1.0.0",
+          "sonar-code-quality": "^1.0.0",
+          "typescript-advanced-types": "^1.0.0"
         }
       },
       "tools": [
@@ -35,7 +54,10 @@
         "skills": {
           "clean-code": "^2.0.0",
           "code-review-checklist": "^1.0.0",
-          "simplify-code": "^1.0.0"
+          "code-review-graph": "^1.0.0",
+          "doubt-driven-review": "^1.0.0",
+          "simplify-code": "^1.0.0",
+          "sonar-code-quality": "^1.0.0"
         }
       },
       "tools": [
@@ -53,7 +75,12 @@
       "requires": {
         "skills": {
           "clean-code": "^2.0.0",
-          "database-design": "^1.0.0"
+          "data-migration-zero-downtime": "^1.0.0",
+          "database-design": "^1.0.0",
+          "redis-core": "^1.0.0",
+          "redis-search": "^1.0.0",
+          "sql-optimization-patterns": "^1.0.0",
+          "supabase-postgres-best-practices": "^1.0.0"
         }
       },
       "tools": [
@@ -72,7 +99,10 @@
       "requires": {
         "skills": {
           "clean-code": "^2.0.0",
-          "systematic-debugging": "^1.0.0"
+          "error-handling-patterns": "^1.0.0",
+          "observability-engineer": "^1.0.0",
+          "systematic-debugging": "^1.0.0",
+          "test-failure-triage": "^1.0.0"
         }
       },
       "tools": [
@@ -90,10 +120,27 @@
       "requires": {
         "skills": {
           "bash-linux": "^1.0.0",
+          "ci-cd-quality-gates": "^1.0.0",
           "clean-code": "^2.0.0",
+          "cloudflare": "^1.0.0",
+          "dependency-manager": "^1.0.0",
           "deployment-procedures": "^1.0.0",
+          "durable-objects": "^1.0.0",
+          "git-workflow": "^1.0.0",
+          "github-actions-templates": "^1.0.0",
+          "gitops-workflow": "^1.0.0",
+          "grafana-dashboards": "^1.0.0",
+          "helm-chart-scaffolding": "^1.0.0",
+          "incident-responder": "^1.0.0",
+          "kubernetes-architect": "^1.0.0",
+          "monorepo-architect": "^1.0.0",
+          "nextjs-on-cloudflare": "^1.0.0",
+          "observability-engineer": "^1.0.0",
           "powershell-windows": "^1.0.0",
-          "server-management": "^1.0.0"
+          "prometheus-configuration": "^1.0.0",
+          "server-management": "^1.0.0",
+          "shipping-launch-checklist": "^1.0.0",
+          "terraform-specialist": "^1.0.0"
         }
       },
       "tools": [
@@ -131,8 +178,11 @@
       "requires": {
         "skills": {
           "architecture": "^1.0.0",
+          "architecture-decision-records": "^1.0.0",
           "brainstorming": "^1.0.0",
           "clean-code": "^2.0.0",
+          "code-review-graph": "^1.0.0",
+          "doubt-driven-review": "^1.0.0",
           "plan-writing": "^1.0.0",
           "systematic-debugging": "^1.0.0"
         }
@@ -154,11 +204,19 @@
         "skills": {
           "clean-code": "^2.0.0",
           "design-spec": "^1.0.0",
+          "fixing-motion-performance": "^1.0.0",
           "frontend-architecture": "^1.0.0",
           "frontend-design": "^1.0.0",
+          "i18n-localization": "^1.0.0",
           "lint-and-validate": "^1.0.0",
+          "nextjs-app-router-patterns": "^1.0.0",
           "nextjs-react-expert": "^1.0.0",
+          "sonar-code-quality": "^1.0.0",
           "tailwind-patterns": "^1.0.0",
+          "typescript-advanced-types": "^1.0.0",
+          "ui-ux-pro-max": "^1.0.0",
+          "vercel-composition-patterns": "^1.0.0",
+          "wcag-audit-patterns": "^1.0.0",
           "web-design-guidelines": "^1.0.0"
         }
       },
@@ -198,7 +256,9 @@
         "skills": {
           "clean-code": "^2.0.0",
           "design-spec": "^1.0.0",
-          "mobile-design": "^1.0.0"
+          "mobile-design": "^1.0.0",
+          "ui-ux-pro-max": "^1.0.0",
+          "vercel-react-native-skills": "^1.0.0"
         }
       },
       "tools": [
@@ -248,8 +308,11 @@
       "requires": {
         "skills": {
           "api-patterns": "^1.0.0",
+          "api-security-testing": "^1.0.0",
+          "authentication-expert": "^1.0.0",
           "clean-code": "^2.0.0",
           "red-team-tactics": "^1.0.0",
+          "threat-modeling-expert": "^1.0.0",
           "vulnerability-scanner": "^1.0.0"
         }
       },
@@ -289,7 +352,9 @@
         "skills": {
           "brainstorming": "^1.0.0",
           "clean-code": "^2.0.0",
-          "plan-writing": "^1.0.0"
+          "customer-experience": "^1.0.0",
+          "plan-writing": "^1.0.0",
+          "spec-driven-development": "^1.0.0"
         }
       },
       "tools": [
@@ -307,7 +372,9 @@
         "skills": {
           "brainstorming": "^1.0.0",
           "clean-code": "^2.0.0",
-          "plan-writing": "^1.0.0"
+          "customer-experience": "^1.0.0",
+          "plan-writing": "^1.0.0",
+          "spec-driven-development": "^1.0.0"
         }
       },
       "tools": [
@@ -324,9 +391,12 @@
       "requires": {
         "skills": {
           "app-builder": "^1.1.0",
+          "architecture-decision-records": "^1.0.0",
           "brainstorming": "^1.0.0",
           "clean-code": "^2.0.0",
-          "plan-writing": "^1.0.0"
+          "monorepo-architect": "^1.0.0",
+          "plan-writing": "^1.0.0",
+          "spec-driven-development": "^1.0.0"
         }
       },
       "tools": [
@@ -344,7 +414,9 @@
         "skills": {
           "clean-code": "^2.0.0",
           "lint-and-validate": "^1.0.0",
+          "test-failure-triage": "^1.0.0",
           "testing-patterns": "^1.0.0",
+          "wcag-audit-patterns": "^1.0.0",
           "web-design-guidelines": "^1.0.0",
           "webapp-testing": "^1.0.0"
         }
@@ -365,8 +437,15 @@
       "requires": {
         "skills": {
           "api-patterns": "^1.0.0",
+          "api-security-testing": "^1.0.0",
+          "authentication-expert": "^1.0.0",
           "clean-code": "^2.0.0",
+          "payment-and-webhook-safety": "^1.0.0",
           "red-team-tactics": "^1.0.0",
+          "sast-configuration": "^1.0.0",
+          "secrets-management": "^1.0.0",
+          "skill-supply-chain-audit": "^1.0.0",
+          "threat-modeling-expert": "^1.0.0",
           "vulnerability-scanner": "^1.0.0"
         }
       },
@@ -404,11 +483,14 @@
       "path": "agent/test-engineer.md",
       "requires": {
         "skills": {
+          "api-security-testing": "^1.0.0",
           "clean-code": "^2.0.0",
           "code-review-checklist": "^1.0.0",
           "lint-and-validate": "^1.0.0",
           "tdd-workflow": "^1.0.0",
+          "test-failure-triage": "^1.0.0",
           "testing-patterns": "^1.0.0",
+          "wcag-audit-patterns": "^1.0.0",
           "webapp-testing": "^1.0.0"
         }
       },
@@ -530,14 +612,6 @@
   },
   "schemaVersion": "1.0.0",
   "skills": {
-    "agent-browser": {
-      "allowedTools": [
-        "Bash(agent-browser:*)"
-      ],
-      "path": "skills/agent-browser/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
     "ai-integration-patterns": {
       "allowedTools": [
         "Read",
@@ -624,19 +698,6 @@
       "scripts": [],
       "version": "1.0.0"
     },
-    "async-python-patterns": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/async-python-patterns/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
     "authentication-expert": {
       "allowedTools": [
         "Read",
@@ -647,32 +708,6 @@
         "Bash"
       ],
       "path": "skills/authentication-expert/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
-    "azure-cost-optimization": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/azure-cost-optimization/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
-    "baseline-ui": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/baseline-ui/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
     },
@@ -745,16 +780,6 @@
       "scripts": [],
       "version": "1.0.0"
     },
-    "clarify-underspecified": {
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep"
-      ],
-      "path": "skills/clarify-underspecified/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
     "clean-code": {
       "allowedTools": [
         "Read",
@@ -823,19 +848,6 @@
       "scripts": [],
       "version": "1.0.0"
     },
-    "cqrs-implementation": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/cqrs-implementation/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
     "customer-experience": {
       "allowedTools": [
         "Read",
@@ -875,19 +887,6 @@
       ],
       "version": "1.0.0"
     },
-    "dbt-transformation-patterns": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/dbt-transformation-patterns/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
     "dependency-manager": {
       "allowedTools": [
         "Read",
@@ -909,16 +908,6 @@
         "Bash"
       ],
       "path": "skills/deployment-procedures/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
-    "design-smell-review": {
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep"
-      ],
-      "path": "skills/design-smell-review/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
     },
@@ -1147,19 +1136,6 @@
       "scripts": [],
       "version": "1.0.0"
     },
-    "golang-pro": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/golang-pro/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
     "grafana-dashboards": {
       "allowedTools": [
         "Read",
@@ -1209,19 +1185,6 @@
       "scripts": [
         "skills/i18n-localization/scripts/i18n_checker.py"
       ],
-      "version": "1.0.0"
-    },
-    "improve-ui": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/improve-ui/SKILL.md",
-      "scripts": [],
       "version": "1.0.0"
     },
     "incident-responder": {
@@ -1323,19 +1286,6 @@
       ],
       "version": "1.0.0"
     },
-    "modern-javascript-patterns": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/modern-javascript-patterns/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
     "monorepo-architect": {
       "allowedTools": [
         "Read",
@@ -1429,16 +1379,6 @@
       "scripts": [],
       "version": "1.0.0"
     },
-    "observability-slo": {
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep"
-      ],
-      "path": "skills/observability-slo/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
     "openapi-spec-generation": {
       "allowedTools": [
         "Read",
@@ -1496,29 +1436,6 @@
         "Grep"
       ],
       "path": "skills/plan-writing/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
-    "postgresql": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/postgresql/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
-    "postmortem-writing": {
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep"
-      ],
-      "path": "skills/postmortem-writing/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
     },
@@ -1634,19 +1551,6 @@
         "Bash"
       ],
       "path": "skills/redis-search/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
-    "redis-semantic-cache": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/redis-semantic-cache/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
     },
@@ -1783,19 +1687,6 @@
       "scripts": [],
       "version": "1.0.0"
     },
-    "sleek-design-mobile-apps": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/sleek-design-mobile-apps/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
     "sonar-code-quality": {
       "allowedTools": [
         "Read",
@@ -1829,19 +1720,6 @@
         "Bash"
       ],
       "path": "skills/sql-optimization-patterns/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
-    "sql-pro": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/sql-pro/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
     },
@@ -1953,19 +1831,6 @@
         "Grep"
       ],
       "path": "skills/typescript-advanced-types/SKILL.md",
-      "scripts": [],
-      "version": "1.0.0"
-    },
-    "typescript-pro": {
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Glob",
-        "Grep",
-        "Bash"
-      ],
-      "path": "skills/typescript-pro/SKILL.md",
       "scripts": [],
       "version": "1.0.0"
     },

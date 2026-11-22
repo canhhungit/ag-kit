@@ -1,7 +1,7 @@
 ---
 name: wcag-audit-patterns
-description: Conduct WCAG 2.2 accessibility audits with automated testing, manual verification, and remediation guidance. Use when auditing websites for accessibility, fixing WCAG violations, or implementing accessible design patterns.
-when_to_use: "Conduct WCAG 2.2 accessibility audits with automated testing, manual verification, and remediation guidance. Use when auditing websites for accessibility, fixing WCAG violations, or implementing accessible design patterns."
+description: "WCAG 2.2 accessibility auditing: keyboard navigation, ARIA, contrast, focus management, screen readers, and automated/manual fixes."
+when_to_use: "When running accessibility audits, fixing WCAG 2.2 violations, or building accessible interactive widgets."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

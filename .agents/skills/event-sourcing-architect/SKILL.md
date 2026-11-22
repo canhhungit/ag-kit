@@ -1,7 +1,7 @@
 ---
 name: event-sourcing-architect
-description: "Expert in event sourcing, CQRS, and event-driven architecture patterns. Masters event store design, projection building, saga orchestration, and eventual consistency patterns. Use for event-sourced systems, audit trails, or temporal queries."
-when_to_use: "Expert in event sourcing, CQRS, and event-driven architecture patterns. Masters event store design, projection building, saga orchestration, and eventual consistency patterns. Use for event-sourced systems, audit trails, or temporal queries."
+description: "Event sourcing & CQRS architecture: event stores, read/write separation, projections, snapshots, and eventual consistency."
+when_to_use: "When building event-sourced systems, CQRS read/write models, audit trails, or event-driven projections."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

@@ -1,7 +1,7 @@
 ---
 name: web-design-guidelines
-description: Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices".
-when_to_use: "When auditing web UI for best practices, checking accessibility, or reviewing design against Web Interface Guidelines."
+description: "Audit existing UI code for Web Interface Guidelines compliance: UX hygiene, layout polish, forms, states, and visual consistency."
+when_to_use: "When reviewing or auditing existing UI code for UX/design issues and web interface best practices."
 allowed-tools: Read, Grep, Glob, WebFetch
 version: 1.0.0
 metadata:

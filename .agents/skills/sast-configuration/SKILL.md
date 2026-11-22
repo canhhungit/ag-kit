@@ -1,7 +1,7 @@
 ---
 name: sast-configuration
-description: Configure Static Application Security Testing (SAST) tools for automated vulnerability detection in application code. Use when setting up security scanning, implementing DevSecOps practices, or automating code vulnerability detection.
-when_to_use: "Configure Static Application Security Testing (SAST) tools for automated vulnerability detection in application code. Use when setting up security scanning, implementing DevSecOps practices, or automating code vulnerability detection."
+description: "Configure SAST security scanning (Semgrep, CodeQL, SonarQube) in CI/CD with SARIF reporting and custom security rules."
+when_to_use: "When setting up static security analysis tools (Semgrep, CodeQL) in repositories or CI pipelines."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

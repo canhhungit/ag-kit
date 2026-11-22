@@ -1,7 +1,7 @@
 ---
 name: rust-pro
-description: Master modern Rust (2024 edition) with async patterns, advanced type system features, and production-ready systems programming. Expert in the current Rust ecosystem including Tokio, axum, and modern crates. Use PROACTIVELY for Rust development, performance optimization, or systems programming.
-when_to_use: "When writing Rust code, working with .rs files, Cargo.toml, Tokio, axum, or any Rust ecosystem tools."
+description: "Modern Rust (2024 edition): ownership/lifetimes, Tokio async, Axum services, traits/generics, and zero-cost systems performance."
+when_to_use: "When writing or optimizing Rust code, Cargo.toml, Tokio async, or Axum services."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

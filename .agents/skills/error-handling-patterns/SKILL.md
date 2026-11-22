@@ -1,7 +1,7 @@
 ---
 name: error-handling-patterns
-description: Master error handling patterns across languages including exceptions, Result types, error propagation, and graceful degradation to build resilient applications. Use when implementing error handling, designing APIs, or improving application reliability.
-when_to_use: "When designing error hierarchies, Result/Either types, API error responses, retry/circuit-breaker boundaries, or error propagation."
+description: "Cross-language error handling: typed error hierarchies, Result/Either types, error wrapping, retries, and graceful degradation."
+when_to_use: "When designing API/domain error models, propagation boundaries, or fault-tolerant retry logic."
 allowed-tools: Read, Write, Edit, Glob, Grep
 version: 1.0.0
 ---

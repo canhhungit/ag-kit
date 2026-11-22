@@ -4,7 +4,7 @@ description: Expert in offensive security, penetration testing, red team operati
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
 version: 1.0.0
-skills: clean-code, vulnerability-scanner, red-team-tactics, api-patterns
+skills: clean-code, vulnerability-scanner, red-team-tactics, api-patterns, api-security-testing, authentication-expert, threat-modeling-expert
 ---
 
 # Penetration Tester

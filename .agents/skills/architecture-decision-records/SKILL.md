@@ -1,7 +1,7 @@
 ---
 name: architecture-decision-records
-description: Write and maintain Architecture Decision Records (ADRs) following best practices for technical decision documentation. Use when documenting significant technical decisions, reviewing past architectural choices, or establishing decision processes.
-when_to_use: "When documenting architectural trade-offs, framework/database choices, or creating/updating ADR markdown records."
+description: "Author and maintain Architecture Decision Records (ADRs): context, options, trade-offs, consequences, and ADR lifecycle."
+when_to_use: "When documenting major architectural decisions or trade-offs in ADR format."
 allowed-tools: Read, Write, Edit, Glob, Grep
 version: 1.0.0
 ---

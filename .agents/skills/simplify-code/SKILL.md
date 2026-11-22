@@ -1,7 +1,7 @@
 ---
 name: simplify-code
-description: Reduce complexity of over-engineered code. Identify unnecessary abstractions, remove dead code, flatten deep nesting, and simplify logic while preserving behavior.
-when_to_use: "When code is over-engineered, overly abstract, deeply nested, or more complex than needed. When user asks to 'simplify', 'clean up', 'reduce complexity', or 'make this simpler'. NOT for adding new features."
+description: "Refactor existing over-engineered code: remove unnecessary abstractions, dead code, and deep nesting while preserving behavior."
+when_to_use: "When simplifying overly complex existing code or removing dead/over-engineered abstractions."
 allowed-tools: Read, Write, Edit, Grep, Glob
 version: 1.0.0
 effort: medium

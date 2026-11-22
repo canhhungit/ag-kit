@@ -1,7 +1,7 @@
 ---
 name: fixing-motion-performance
-description: Audit and fix animation performance issues including layout thrashing, compositor properties, scroll-linked motion, and blur effects. Use when animations stutter, transitions jank, or reviewing CSS/JS animation performance.
-when_to_use: "Audit and fix animation performance issues including layout thrashing, compositor properties, scroll-linked motion, and blur effects. Use when animations stutter, transitions jank, or reviewing CSS/JS animation performance."
+description: "Fix CSS/JS animation jank: avoid layout thrashing, use compositor-only properties, optimize scroll-linked motion and blur effects."
+when_to_use: "When animations stutter, transitions drop frames, or reviewing CSS/JS/Framer Motion performance."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

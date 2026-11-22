@@ -1,14 +1,9 @@
 ---
 name: incident-responder
-description: Expert SRE incident responder specializing in rapid problem
-  resolution, modern observability, and comprehensive incident management.
-  Masters incident command, blameless post-mortems, error budget management, and
-  system reliability patterns. Handles critical outages, communication
-  strategies, and continuous improvement. Use IMMEDIATELY for production
-  incidents or SRE practices.
+description: "SRE incident response & postmortems: triage, incident command, mitigation, error budgets, root cause analysis, and blameless postmortems."
 metadata:
   model: sonnet
-when_to_use: "Expert SRE incident responder specializing in rapid problem"
+when_to_use: "When handling production outages, triaging incidents, or writing blameless postmortems."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

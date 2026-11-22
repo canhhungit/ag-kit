@@ -1,7 +1,7 @@
 ---
 name: sonar-code-quality
-description: SonarQube-inspired code quality gate enforcing low cognitive complexity, small modular files, reusable base abstractions/inheritance, and zero code smells or duplication.
-when_to_use: "When writing new modules, refactoring large files, reviewing PRs, or enforcing SonarQube-like complexity, duplication, and file-size standards."
+description: "SonarQube-style code quality gate: cognitive complexity <= 15, modular files <= 250-300 lines, reusable base classes/helpers, zero duplication."
+when_to_use: "When writing new modules, splitting large files, or enforcing complexity and reuse quality gates."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

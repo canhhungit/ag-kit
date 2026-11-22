@@ -1,7 +1,7 @@
 ---
 name: grafana-dashboards
-description: Create and manage production Grafana dashboards for real-time visualization of system and application metrics. Use when building monitoring dashboards, visualizing metrics, or creating operational observability interfaces.
-when_to_use: "Create and manage production Grafana dashboards for real-time visualization of system and application metrics. Use when building monitoring dashboards, visualizing metrics, or creating operational observability interfaces."
+description: "Design production Grafana dashboards: RED/USE panels, PromQL queries, variables, alerting, and dashboard-as-code JSON."
+when_to_use: "When creating or improving Grafana monitoring dashboards and visualizations."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

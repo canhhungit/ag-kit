@@ -1,11 +1,11 @@
 ---
 name: redis-core
-description: Core Redis modeling guidance — choose the right data structure (String, Hash, List, Set, Sorted Set, JSON, Stream, Vector Set) and use consistent colon-separated key names. Use when designing a Redis data model, caching objects, deciding between Hash and JSON, building counters, leaderboards, membership sets, or session stores, or when reviewing/cleaning up Redis key naming.
+description: "Core Redis data modeling: choosing String, Hash, List, Set, ZSet, JSON, Stream, or Vector Set and colon-separated key naming."
 license: MIT
 metadata:
   author: Redis, Inc.
   version: "0.1.0"
-when_to_use: "Core Redis modeling guidance — choose the right data structure (String, Hash, List, Set, Sorted Set, JSON, Stream, Vector Set) and use consistent colon-separated key names. Use when designing a Redis data model, caching objects, deciding between Hash and JSON, building counters, leaderboards, membership sets, or session stores, or when reviewing/cleaning up Redis key naming."
+when_to_use: "When designing Redis data structures, key naming conventions, leaderboards, sessions, or Redis Streams."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

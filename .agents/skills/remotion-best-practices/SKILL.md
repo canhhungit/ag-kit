@@ -1,8 +1,8 @@
 ---
 name: remotion-best-practices
-description: Router for all Remotion skills
+description: "Remotion programmatic video creation in React: compositions, animations, captions, audio/video media, maps, rendering, and Studio."
 version: 4.0.545
-when_to_use: "Router for all Remotion skills"
+when_to_use: "When building, editing, or rendering programmatic videos with Remotion and React."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 

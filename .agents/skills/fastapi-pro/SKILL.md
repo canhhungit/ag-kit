@@ -1,12 +1,9 @@
 ---
 name: fastapi-pro
-description: Build high-performance async APIs with FastAPI, SQLAlchemy 2.0, and
-  Pydantic V2. Master microservices, WebSockets, and modern Python async
-  patterns. Use for FastAPI development, async optimization, or API
-  architecture.
+description: "Async Python APIs with FastAPI, SQLAlchemy 2.0, Pydantic v2, dependency injection, WebSockets, and background tasks."
 metadata:
   model: opus
-when_to_use: "Build high-performance async APIs with FastAPI, SQLAlchemy 2.0, and"
+when_to_use: "When building or optimizing FastAPI endpoints, Pydantic v2 schemas, or async SQLAlchemy 2.0 services."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

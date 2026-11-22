@@ -1,7 +1,7 @@
 ---
 name: microservices-patterns
-description: Design microservices architectures with service boundaries, event-driven communication, and resilience patterns. Use when building distributed systems, decomposing monoliths, or implementing microservices.
-when_to_use: "Design microservices architectures with service boundaries, event-driven communication, and resilience patterns. Use when building distributed systems, decomposing monoliths, or implementing microservices."
+description: "Microservices architecture: bounded contexts, inter-service communication, circuit breakers, service discovery, and monolith decomposition."
+when_to_use: "When decomposing monoliths, defining service boundaries, or designing resilient microservice communication."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

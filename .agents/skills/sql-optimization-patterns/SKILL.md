@@ -1,7 +1,7 @@
 ---
 name: sql-optimization-patterns
-description: Master SQL query optimization, indexing strategies, and EXPLAIN analysis to dramatically improve database performance and eliminate slow queries. Use when debugging slow queries, designing database schemas, or optimizing application performance.
-when_to_use: "When debugging slow SQL queries, analyzing EXPLAIN plans, designing composite indexes, or eliminating N+1 queries."
+description: "SQL query optimization across SQL engines: EXPLAIN/ANALYZE plans, composite/covering indexes, N+1 elimination, and slow-query tuning."
+when_to_use: "When debugging slow SQL queries, reading EXPLAIN plans, or fixing N+1 queries (for Postgres/Supabase schema/RLS, also check supabase-postgres-best-practices)."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

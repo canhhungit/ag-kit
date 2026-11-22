@@ -1,7 +1,7 @@
 ---
 name: nextjs-app-router-patterns
-description: Master Next.js 14+ App Router with Server Components, streaming, parallel routes, and advanced data fetching. Use when building Next.js applications, implementing SSR/SSG, or optimizing React Server Components.
-when_to_use: "Master Next.js 14+ App Router with Server Components, streaming, parallel routes, and advanced data fetching. Use when building Next.js applications, implementing SSR/SSG, or optimizing React Server Components."
+description: "Next.js App Router architecture: Server Components, Server Actions, streaming Suspense, parallel/intercepting routes, and caching."
+when_to_use: "When designing Next.js App Router routes, RSC boundaries, streaming, or Server Actions."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

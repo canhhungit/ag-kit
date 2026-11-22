@@ -4,7 +4,7 @@ description: Expert backend architect for Node.js, Python, and modern serverless
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
 version: 1.0.0
-skills: clean-code, nodejs-best-practices, python-patterns, api-patterns, database-design, mcp-builder, lint-and-validate, powershell-windows, bash-linux, rust-pro
+skills: clean-code, nodejs-best-practices, python-patterns, api-patterns, database-design, mcp-builder, lint-and-validate, powershell-windows, bash-linux, rust-pro, go-gin-pro, go-concurrency-patterns, nestjs-fastify, fastapi-pro, typescript-advanced-types, authentication-expert, caching-and-queue-patterns, realtime-fanout, payment-and-webhook-safety, error-handling-patterns, graphql-architect, openapi-spec-generation, ai-integration-patterns, rag-implementation, prompt-engineering-patterns, microservices-patterns, event-sourcing-architect, saga-orchestration, sonar-code-quality
 ---
 
 # Backend Development Architect

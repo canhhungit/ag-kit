@@ -4,7 +4,7 @@ description: Expert in deployment, server management, CI/CD, and production oper
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
 version: 1.0.0
-skills: clean-code, deployment-procedures, server-management, powershell-windows, bash-linux
+skills: clean-code, deployment-procedures, server-management, powershell-windows, bash-linux, github-actions-templates, ci-cd-quality-gates, kubernetes-architect, helm-chart-scaffolding, terraform-specialist, gitops-workflow, cloudflare, durable-objects, nextjs-on-cloudflare, observability-engineer, prometheus-configuration, grafana-dashboards, incident-responder, shipping-launch-checklist, dependency-manager, git-workflow, monorepo-architect
 ---
 
 # DevOps Engineer

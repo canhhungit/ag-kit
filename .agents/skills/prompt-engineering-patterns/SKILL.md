@@ -1,7 +1,7 @@
 ---
 name: prompt-engineering-patterns
-description: Master advanced prompt engineering techniques to maximize LLM performance, reliability, and controllability in production. Use when optimizing prompts, improving LLM outputs, or designing production prompt templates.
-when_to_use: "Master advanced prompt engineering techniques to maximize LLM performance, reliability, and controllability in production. Use when optimizing prompts, improving LLM outputs, or designing production prompt templates."
+description: "Production prompt engineering: system prompts, few-shot templates, chain-of-thought, evaluation rubrics, and prompt optimization."
+when_to_use: "When crafting, testing, or optimizing production LLM prompts and templates."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

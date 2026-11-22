@@ -1,7 +1,7 @@
 ---
 name: gitops-workflow
-description: Implement GitOps workflows with ArgoCD and Flux for automated, declarative Kubernetes deployments with continuous reconciliation. Use when implementing GitOps practices, automating Kubernetes deployments, or setting up declarative infrastructure management.
-when_to_use: "Implement GitOps workflows with ArgoCD and Flux for automated, declarative Kubernetes deployments with continuous reconciliation. Use when implementing GitOps practices, automating Kubernetes deployments, or setting up declarative infrastructure management."
+description: "Declarative Kubernetes GitOps delivery with ArgoCD and Flux: repo layout, sync policies, drift reconciliation, and rollbacks."
+when_to_use: "When configuring ArgoCD/Flux GitOps pipelines or declarative K8s continuous delivery."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

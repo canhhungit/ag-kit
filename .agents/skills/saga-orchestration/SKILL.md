@@ -1,7 +1,7 @@
 ---
 name: saga-orchestration
-description: Implement saga patterns for distributed transactions and cross-aggregate workflows. Use when coordinating multi-step business processes, handling compensating transactions, or managing long-running workflows.
-when_to_use: "Implement saga patterns for distributed transactions and cross-aggregate workflows. Use when coordinating multi-step business processes, handling compensating transactions, or managing long-running workflows."
+description: "Distributed transactions with Saga patterns: choreography vs orchestration, compensating actions, and idempotent workflow steps."
+when_to_use: "When coordinating multi-service business transactions with rollback/compensating steps."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 version: 1.0.0
 ---

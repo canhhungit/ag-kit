@@ -13,7 +13,7 @@ version: 1.0.0
 - [ ] Success criteria and rollback trigger defined
 - [ ] Feature behind flag or dark launch when possible
 - [ ] Migrations backward-compatible or reversible plan
-- [ ] Dashboards/alerts for new paths (`observability-slo`)
+- [ ] Dashboards/alerts for new paths (`observability-engineer`)
 - [ ] Runbook: who to page, how to revert
 
 ## Rollout
@@ -33,8 +33,8 @@ version: 1.0.0
 
 - [ ] Remove temporary flags after stable period
 - [ ] Document known issues and follow-ups
-- [ ] Postmortem if incident (`postmortem-writing`)
+- [ ] Postmortem if incident (`incident-responder`)
 
 ## Related
 
-`gstack/ship`, `gstack/land-and-deploy`, `gstack/canary`, `observability-slo`
+`deployment-procedures`, `observability-engineer`, `incident-responder`
