@@ -93,10 +93,10 @@ description: Apply when writing, building, refactoring, or fixing code — proje
 
 ## 🧩 Modularity & Sonar Quality Guardrails
 
-Apply `@[skills/sonar-code-quality]` principles on every code change:
+Apply `@[skills/clean-code]` + `@[skills/sonar-code-quality]` principles on every code change:
 
 - **Small Focused Files**: Keep files `<= 250–300` lines; split `types/schemas`, `constants`, `pure helpers`, `repository`, and `controller/UI` by responsibility.
-- **Shallow Functions**: Keep functions `<= 30–40` lines with low cognitive complexity (`<= 15`, max 3 nesting levels); use early returns and guard clauses.
-- **Reuse & Inheritance**: Never duplicate logic blocks across modules — extract shared helpers, generic utilities, composable hooks, or base classes.
+- **Shallow Functions**: Target `<= 20` lines per function (hard cap `<= 40`), max `2` nesting levels (hard cap `3`), `<= 3` arguments (use an options/DTO object beyond that), and cognitive complexity `<= 15`; use early returns and guard clauses.
+- **Composition First, Zero Duplication**: Prefer pure helpers, shared utilities, and composable hooks over duplicating logic; use base classes/inheritance only when 2+ modules share an explicit lifecycle or contract (avoid premature abstraction).
 
 ---

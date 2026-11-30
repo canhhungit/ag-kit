@@ -15,19 +15,20 @@ version: 1.0.0
 | Metric | Target | Action When Exceeded |
 | --- | --- | --- |
 | **Cognitive Complexity** | `<= 15` per function (aim `<= 10`) | Flatten nesting with early returns, guard clauses, or lookup maps |
-| **Function Length** | `<= 30–40` lines | Extract cohesive private/helper functions with clear names |
+| **Function Length** | Aim `<= 20` lines (hard cap `<= 40`) | Extract cohesive private/helper functions with clear names |
+| **Nesting Depth** | Aim `<= 2` levels (hard cap `3`) | Invert conditions and return early |
 | **File Size** | `<= 200–300` lines | Split by responsibility into small, focused files |
-| **Parameters** | `<= 4` parameters | Group related inputs into a typed options/DTO object |
-| **Duplication** | `0%` duplicated logic blocks | Extract shared helper, generic utility, or base class/hook |
+| **Parameters** | `<= 3` parameters | Group related inputs into a typed options/DTO object |
+| **Duplication** | `0%` duplicated logic blocks | Extract pure helper, generic utility, or composable hook |
 
-## Modular File-Splitting & Inheritance Rules
+## Modular File-Splitting & Composition Rules
 
 1. **Split by Responsibility, Not Arbitrarily**:
    - Separate `types/schemas`, `constants/config`, `pure helpers`, `data/repository`, and `controller/UI` into small files.
    - Keep barrel `index` exports minimal or avoid them if they hurt tree-shaking.
-2. **Reuse via Inheritance or Composition**:
-   - When 2+ services, repositories, handlers, or components share boilerplate (CRUD, pagination, auth checks, retry/error mapping), extract a **base class / abstract service / generic factory / composable hook** and extend or parameterize it.
-   - Keep base abstractions thin and explicit — never over-abstract for a single use case.
+2. **Composition First, Inheritance Only When Justified**:
+   - Prefer **pure helpers, generic utilities, and composable hooks/middleware** when extracting duplicated logic.
+   - Extract a **base class / abstract service** only when 2+ modules share an explicit lifecycle or contract (e.g., standardized CRUD repository, pagination, error mapping) — never create premature `Base*` abstractions for a single use case.
 3. **Eliminate Sonar Code Smells**:
    - Remove unused imports, dead variables, unreachable branches, and commented-out code.
    - Replace magic numbers/strings with named constants or enums.

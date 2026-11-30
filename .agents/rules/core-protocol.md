@@ -17,8 +17,9 @@ trigger: always_on
 
 ### 1. Modular Skill Loading Protocol
 
-Agent activated → Check frontmatter "skills:" → Read SKILL.md (INDEX) → Read specific sections.
+Agent activated → Check frontmatter "skills:" → **Select ONLY the skills matching the current task's language, framework, or domain** → Read `SKILL.md` (INDEX) → Read specific sections.
 
+- **Selective Loading (Context Budget):** DO NOT read every skill listed in an agent's `skills:` frontmatter. Load only the 1–4 skills directly relevant to the current request (e.g., for a NestJS task, load `nestjs-fastify`, NOT `go-gin-pro` or `rust-pro`).
 - **Selective Reading:** DO NOT read ALL files in a skill folder. Read `SKILL.md` first, then only read sections matching the user's request.
 - **Rule Priority:** P0 (Workspace Rules in `.agents/rules/`) > P1 (Agent `.md`) > P2 (SKILL.md). All rules are binding.
 
@@ -37,7 +38,7 @@ Agent activated → Check frontmatter "skills:" → Read SKILL.md (INDEX) → Re
 ### 2. Enforcement Protocol
 
 1. **When agent is activated:**
-    - ✅ Activate: Read Rules → Check Frontmatter → Load SKILL.md → Apply All.
+    - ✅ Activate: Read Rules → Check Frontmatter → Load ONLY Relevant `SKILL.md`s → Apply All.
 2. **Forbidden:** Never skip reading agent rules or skill instructions. "Read → Understand → Apply" is mandatory.
 
 ---

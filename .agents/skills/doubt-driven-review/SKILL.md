@@ -39,8 +39,8 @@ Pass **ARTIFACT + CONTRACT** only—not your CLAIM (avoids agreement bias).
 
 ## Optional second opinion
 
-Offer cross-model or `codex review` for high stakes; user decides. Never silent skip.
+Offer a fresh-context subagent or second-model review for high stakes; user decides. Never silent skip.
 
 ## Related
 
-`verify-before-done`, `test-first-development` (RED step as behavioral doubt), `gstack/review` (post-hoc PR)
+`verify-changes`, `tdd-workflow` (RED step as behavioral doubt), `code-review-checklist` (post-hoc PR)

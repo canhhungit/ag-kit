@@ -25,11 +25,11 @@ Use this skill when the user:
 
 The Skills CLI (`npx skills`) is the package manager for the open agent skills ecosystem. Skills are modular packages that extend agent capabilities with specialized knowledge, workflows, and tools.
 
-**Key commands:**
+**Key commands (discovery only in AG Kit repos):**
 
 - `npx skills find [query] [--owner <owner>]` - Search for skills interactively or by keyword, optionally scoped to a GitHub owner
-- `npx skills add <package>` - Install a skill from GitHub or other sources
-- `npx skills update` - Update all installed skills
+
+> **AG Kit Guardrail:** Do NOT run `npx skills add` or `npx skills update` directly against an AG Kit-managed `.agents/` directory — it bypasses `.agents/manifest.json` and `validate_kit.py`. Instead, audit with `skill-supply-chain-audit`, vendor into `.agents/skills/<name>/`, normalize frontmatter, and regenerate manifests.
 
 **Browse skills at:** https://skills.sh/
 

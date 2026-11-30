@@ -67,7 +67,7 @@ When auto-applying an agent, inform the user:
 | 1 | Did I identify the correct agent for this domain? | → STOP. Analyze request domain first. |
 | 2 | Did I READ the agent's `.md` file (or recall its rules)? | → STOP. Open `.agents/agent/{agent}.md` |
 | 3 | Did I announce `🤖 Applying knowledge of @[agent]...`? | → STOP. Add announcement before response. |
-| 4 | Did I load required skills from agent's frontmatter? | → STOP. Check `skills:` field and read them. |
+| 4 | Did I load relevant skills from agent's frontmatter? | → STOP. Pick only skills matching the task's stack/domain from `skills:` and read them. |
 
 **Failure Conditions:**
 

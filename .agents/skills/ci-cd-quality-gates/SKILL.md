@@ -44,4 +44,4 @@ version: 1.0.0
 
 ## Related
 
-`verify-before-done`, `gstack/ship`, `test-failure-triage`, `api-security-testing`
+`verify-changes`, `shipping-launch-checklist`, `test-failure-triage`, `api-security-testing`

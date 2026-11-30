@@ -23,7 +23,7 @@ version: 1.0.0
 | Triggers | No overly broad auto-invoke (e.g. every message) |
 | Scripts | No obfuscated code; no blind `curl \| bash` |
 | Network | No hidden exfil endpoints; env secrets not required unless justified |
-| Overlap | Not duplicate of gstack/voltagent/local skill |
+| Overlap | Not duplicate of existing AG Kit or local skills |
 | Risk tier | Document if offensive security or prod-destructive |
 
 ## Risk tiers
