@@ -1,12 +1,12 @@
 {
   "$schema": "schemas/manifest-lock.schema.json",
   "components": {
-    "ARCHITECTURE.md": "58d55996c99cf6dffda3fa16954449d76c64e9decd1212636d1477ebcfac9428",
+    "ARCHITECTURE.md": "763f4196143cf63740c7af60a4606c441556f748d54219c375d0449b2e543646",
     "CHANGELOG.md": "c29cb325d278be44ad662d91c86c180cf01c05d008f77cf4b3f0bd42de8c46f8",
     "README.md": "d6a29fbc3367f5ab5739f84bad71710879119d1b697b6a18943dcdad5e2ec654",
     "VERSION": "94bc11e2a5617c66e6d2f849e14be6579c44c90d0f985d80ce4dc96dff46fa94",
     "agent/backend-specialist.md": "27fed9f9489d05f4cf2458fe517bd0cf6ce5511927f93fe3d9d4a4cd4186c3b5",
-    "agent/code-archaeologist.md": "74e63bfebc75ab2b6d56998d7d950319cd8c53900b83acf544285eb2e9100e42",
+    "agent/code-archaeologist.md": "d8a36f405f1377ea40a51180bc16adc8906373ecbef0522a664ed5a41f9863a8",
     "agent/database-architect.md": "c8a7d1dd3cc9ffe5a8dc00db28e2834bb38ff2f0785e4250782865ed0adb3dce",
     "agent/debugger.md": "391e120340c8927d8bed8e130fb70f3d52117756fed6233d656402fc360bbb57",
     "agent/devops-engineer.md": "a7fd61473f19f41745ffacebdee0c4c8e9a2fc448711c4391c7a326b89cc2fc3",
@@ -503,6 +503,11 @@
     "skills/remotion-best-practices/remotion-studio/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
     "skills/remotion-best-practices/remotion-upgrade/REFERENCE.md": "35b20f9b42566ec898b51963a4fdda1eedd6de734510a3bf047f50e2f9e270ee",
     "skills/remotion-best-practices/remotion-upgrade/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
+    "skills/reverse-engineer-anything/SKILL.md": "49a79dd965c2daec6e22329a05e859f4e28c17eb92a16f26b37b2eb3895c629b",
+    "skills/reverse-engineer-anything/references/mobile-desktop-binary.md": "b840927b77f601812578905b088d10f1fa093e561a8751bc64dde60328b38fec",
+    "skills/reverse-engineer-anything/references/report-template.md": "15592d203a7023f698588bdb7d6ee49a0ea007e6c1a48953f3944a94da536ea8",
+    "skills/reverse-engineer-anything/references/web-api.md": "be7df166a67a6bde173f6304c7137634db9c4e0a5688ecbca36aae3145db799f",
+    "skills/reverse-engineer-anything/scripts/artifact_inventory.py": "f5233a14a6083eaf3b08179b6b3ae2b0f8413550db4c9def3735d15f82ca2f0f",
     "skills/rust-egui-dynamic-backdrop/SKILL.md": "b605f796044b3b1ade085e739206f875de044f395f5714bb04b96771fdfd9836",
     "skills/rust-egui-dynamic-backdrop/references/backdrop-and-kmeans.md": "7349447cea7da9726e5f02c711fca79d3dfd05995a523e5448161b9cc3312aa2",
     "skills/rust-egui-frameless-zero-spin/SKILL.md": "24f53918f1a0120103a2111faa05acfe87d20393107b7c8d18e764a402c9ab1d",
@@ -693,6 +698,6 @@
     "workflows/verify.md": "2dc26bcbe24c7e71571953da75629521ea3d7a0a444a7101e3601b39864971fc"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "4c87530736ad4d300cbd945a027a397bbfe4d49245ec56050f4c7a8b818aaa05",
+  "manifestSha256": "f3ca17a697cbbd8443c17551e1779eaf50697ff1ea52593fda13c05eab8b75d5",
   "schemaVersion": "1.0.0"
 }

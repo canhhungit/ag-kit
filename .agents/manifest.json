@@ -56,6 +56,7 @@
           "code-review-checklist": "^1.0.0",
           "code-review-graph": "^1.0.0",
           "doubt-driven-review": "^1.0.0",
+          "reverse-engineer-anything": "^1.0.0",
           "simplify-code": "^1.0.0",
           "sonar-code-quality": "^1.0.0"
         }
@@ -1566,6 +1567,21 @@
       "path": "skills/remotion-best-practices/SKILL.md",
       "scripts": [],
       "version": "4.0.545"
+    },
+    "reverse-engineer-anything": {
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Bash"
+      ],
+      "path": "skills/reverse-engineer-anything/SKILL.md",
+      "scripts": [
+        "skills/reverse-engineer-anything/scripts/artifact_inventory.py"
+      ],
+      "version": "1.0.0"
     },
     "rust-egui-dynamic-backdrop": {
       "allowedTools": [
