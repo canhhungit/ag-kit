@@ -1,7 +1,7 @@
 {
   "$schema": "schemas/manifest-lock.schema.json",
   "components": {
-    "ARCHITECTURE.md": "ceaa12012ccd9454aed662a27c019bfd7659f288242f7974894d42e47f1620fd",
+    "ARCHITECTURE.md": "58d55996c99cf6dffda3fa16954449d76c64e9decd1212636d1477ebcfac9428",
     "CHANGELOG.md": "c29cb325d278be44ad662d91c86c180cf01c05d008f77cf4b3f0bd42de8c46f8",
     "README.md": "d6a29fbc3367f5ab5739f84bad71710879119d1b697b6a18943dcdad5e2ec654",
     "VERSION": "94bc11e2a5617c66e6d2f849e14be6579c44c90d0f985d80ce4dc96dff46fa94",
@@ -503,6 +503,14 @@
     "skills/remotion-best-practices/remotion-studio/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
     "skills/remotion-best-practices/remotion-upgrade/REFERENCE.md": "35b20f9b42566ec898b51963a4fdda1eedd6de734510a3bf047f50e2f9e270ee",
     "skills/remotion-best-practices/remotion-upgrade/assets/remotion-icon.svg": "5007669bd0555b0f4565b4e7176fa191310ab0039b2ed09d867a9270f5b0ce58",
+    "skills/rust-egui-dynamic-backdrop/SKILL.md": "b605f796044b3b1ade085e739206f875de044f395f5714bb04b96771fdfd9836",
+    "skills/rust-egui-dynamic-backdrop/references/backdrop-and-kmeans.md": "7349447cea7da9726e5f02c711fca79d3dfd05995a523e5448161b9cc3312aa2",
+    "skills/rust-egui-frameless-zero-spin/SKILL.md": "24f53918f1a0120103a2111faa05acfe87d20393107b7c8d18e764a402c9ab1d",
+    "skills/rust-egui-frameless-zero-spin/references/runner-and-titlebar.md": "45adc60d6e7953337aec3020f9f23206286c1b2c4044e119aa978b3d4aca0b97",
+    "skills/rust-egui-liquid-glass/SKILL.md": "ce9df124e8b030f3b724e1497bdcc83ed239499b955c4d3d2bd81275b0108ea1",
+    "skills/rust-egui-liquid-glass/references/theme-and-widgets.md": "866b5d8efbec3114400c808eed20872100cf7e763c33c60ac00de6ada949d09d",
+    "skills/rust-egui-vector-icons/SKILL.md": "4028412b0b794216439d4a650d0e128ff1217ab243ba3ec3164d8f1bfde5606b",
+    "skills/rust-egui-vector-icons/references/svg-rasterizer.md": "a5dbf81d181866a93c8682c5c7d01133b1be99a9853aa364d01ca8e73f6fd734",
     "skills/rust-pro/SKILL.md": "241dbf28dc6030d452eaed22a6fd198628d386561ac42992290e2e8a1d28177e",
     "skills/saga-orchestration/SKILL.md": "95ebbb66c6ccbcb92f9be22c651e4cccb526e6e7eb701dc226a2bd6014dac49e",
     "skills/sast-configuration/SKILL.md": "84ab4857693f12eb9f29281cbd206670d692836e3b346c9592a1fda06abd56c3",
@@ -685,6 +693,6 @@
     "workflows/verify.md": "2dc26bcbe24c7e71571953da75629521ea3d7a0a444a7101e3601b39864971fc"
   },
   "kitVersion": "2026.8.31",
-  "manifestSha256": "e45627c863797b0e23c266cae1a63be0110319b24404d256313f90470572ded5",
+  "manifestSha256": "4c87530736ad4d300cbd945a027a397bbfe4d49245ec56050f4c7a8b818aaa05",
   "schemaVersion": "1.0.0"
 }

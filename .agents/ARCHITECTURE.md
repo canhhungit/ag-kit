@@ -9,7 +9,7 @@
 AG Kit is a modular Antigravity workspace system consisting of:
 
 - **20 Specialist Agents** — role-based AI personas and orchestration roles;
-- **108 Skills** — domain knowledge modules with progressive conditional loading;
+- **112 Skills** — domain knowledge modules with progressive conditional loading;
 - **13 Workflows** — slash-command procedures;
 - **7 Rules** — workspace routing, coding, security, design, and quick-reference constraints;
 - **Antigravity runtime layer** — contract, native hook, MCP helper, plugin builder, Doctor, schemas, and tests.
@@ -52,7 +52,7 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── manifest.lock.json        # Generated integrity lock
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
 ├── agent/                    # 20 specialist role definitions
-├── skills/                   # 108 progressive skills
+├── skills/                   # 112 progressive skills
 ├── workflows/                # 13 slash-command procedures
 ├── rules/                    # 7 workspace constraints
 ├── memory/                   # Persistent project context
@@ -122,7 +122,7 @@ Specialist AI personas for different domains.
 
 ---
 
-## 🧩 Skills (108)
+## 🧩 Skills (112)
 
 Modular knowledge domains that agents can load on-demand based on task context. Each skill has a `when_to_use` frontmatter field for conditional/intelligent loading.
 
@@ -145,6 +145,10 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `nodejs-best-practices` | Node.js async, modules         |
 | `python-patterns`       | Python standards, FastAPI      |
 | `rust-pro`              | Rust async, systems, type system |
+| `rust-egui-frameless-zero-spin` | Rust egui zero-spin runner & frameless chrome |
+| `rust-egui-liquid-glass` | Rust egui translucent Liquid Glass UI themes |
+| `rust-egui-dynamic-backdrop` | Rust egui CPU ambient backdrop & k-means palette |
+| `rust-egui-vector-icons` | Rust egui 4x supersampled SVG & canvas glyphs |
 | `go-gin-pro`            | Go, Gin, Wire, MongoDB, Asynq  |
 | `go-concurrency-patterns` | Go goroutines, channels, context |
 | `nestjs-fastify`        | NestJS 11, Fastify, Mongoose, Pino |
@@ -422,7 +426,7 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | Metric              | Value                             |
 | ------------------- | --------------------------------- |
 | **Total Agents**    | 20 (1 major upgrade in 2026.5.13) |
-| **Total Skills**    | 108                                |
+| **Total Skills**    | 112                                |
 | **Total Workflows** | 13 (+2 new in 2026.5.13)          |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |

@@ -1567,6 +1567,58 @@
       "scripts": [],
       "version": "4.0.545"
     },
+    "rust-egui-dynamic-backdrop": {
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Bash"
+      ],
+      "path": "skills/rust-egui-dynamic-backdrop/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
+    "rust-egui-frameless-zero-spin": {
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Bash"
+      ],
+      "path": "skills/rust-egui-frameless-zero-spin/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
+    "rust-egui-liquid-glass": {
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Bash"
+      ],
+      "path": "skills/rust-egui-liquid-glass/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
+    "rust-egui-vector-icons": {
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Bash"
+      ],
+      "path": "skills/rust-egui-vector-icons/SKILL.md",
+      "scripts": [],
+      "version": "1.0.0"
+    },
     "rust-pro": {
       "allowedTools": [
         "Read",
