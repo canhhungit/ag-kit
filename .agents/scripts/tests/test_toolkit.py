@@ -218,6 +218,25 @@ eval(user_input)
             with self.subTest(skill=path.parent.name):
                 self.assertNotIn("$ARGUMENTS", path.read_text("utf-8"))
 
+    def test_planning_is_risk_based_with_independent_red_team(self):
+        plan = (TOOLKIT / "skills/plan-writing/SKILL.md").read_text("utf-8")
+        rule = (TOOLKIT / "rules/request-routing.md").read_text("utf-8")
+        brief = (TOOLKIT / "skills/plan-writing/references/red-team-brief.md").read_text("utf-8")
+        for text in (plan, rule):
+            self.assertIn("Definition of Done", text)
+            self.assertIn("independent red team", text)
+            self.assertIn("Only the user can skip the red team", text)
+        self.assertLess(plan.index("## Step 3: Definition of Done"), plan.index("## Step 4: Write the plan"))
+        self.assertIn("fresh agent that did not write the plan", plan)
+        self.assertIn("After two rounds", plan)
+        self.assertIn("never a fork", plan)
+        for text in (plan, rule):
+            self.assertRegex(text, r"(?i)before the first edit, command with side effects, or push")
+        orchestrator = (TOOLKIT / "agent/orchestrator.md").read_text("utf-8")
+        self.assertIn("Medium and Large work waits for an approved plan", orchestrator)
+        self.assertIn("read-only", brief)
+        self.assertIn("trigger: always_on", rule)
+
     def test_deploy_skill_requires_explicit_approval(self):
         deploy = (TOOLKIT / "skills/deploy/SKILL.md").read_text("utf-8")
         self.assertIn("Loading this skill is never permission to deploy", deploy)

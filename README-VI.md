@@ -192,7 +192,7 @@ npm run check:agents
 | `/deploy` | Thực hiện pre-flight và quy trình triển khai production |
 | `/enhance` | Thay đổi codebase hiện tại một cách an toàn |
 | `/orchestrate` | Chạy song song research/review, hoặc lập kế hoạch, xin phê duyệt, giao việc và verify |
-| `/plan-writing` | Tạo file kế hoạch và checklist (`/plan` là chế độ lập kế hoạch có sẵn của Antigravity) |
+| `/plan-writing` | Xác định DoD, viết kế hoạch và cho red team phản biện khi rủi ro cao (`/plan` là chế độ lập kế hoạch có sẵn của Antigravity) |
 | `/preview` | Quản lý preview server cục bộ |
 | `/remember` | Lưu thông tin bền vững vào memory |
 | `/status` | Tóm tắt công việc và blocker |

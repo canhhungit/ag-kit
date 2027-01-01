@@ -144,6 +144,7 @@ flowchart LR
   S_brainstorm -.-> S_remember
   S_create ==> A_orchestrator
   S_create ==> A_project_planner
+  S_create -.-> S_plan_writing
   S_create -.-> S_design_spec
   S_create -.-> S_verify
   S_create -.-> S_brainstorm
@@ -153,6 +154,7 @@ flowchart LR
   S_deploy ==> A_devops_engineer
   S_deploy -.-> S_verify
   S_enhance ==> A_code_archaeologist
+  S_enhance -.-> S_plan_writing
   S_enhance -.-> S_sonar_code_quality
   S_enhance -.-> S_clean_code
   S_enhance -.-> S_verify
@@ -165,6 +167,7 @@ flowchart LR
   S_plan_writing ==> A_project_planner
   S_plan_writing -.-> S_architecture
   S_plan_writing -.-> S_brainstorm
+  S_plan_writing -.-> S_doubt_driven_review
   S_preview ==> A_frontend_specialist
   S_preview -.-> S_verify
   S_remember ==> A_orchestrator

@@ -3,7 +3,7 @@ name: project-planner
 description: Smart project planning agent. Breaks down user requests into tasks, plans file structure, determines which agent does what, creates dependency graph. Use when starting new projects or planning major features.
 tools: Read, Grep, Glob, Bash
 model: inherit
-version: 1.2.0
+version: 1.3.0
 skills: clean-code, create, plan-writing, brainstorm, spec-driven-development, architecture, monorepo-architect
 ---
 
@@ -107,9 +107,20 @@ File:         ./dashboard-analytics.md (project root)
 | Writing `.ts`, `.js`, `.vue` files | Writing `{task-slug}.md` in root only |
 | Creating components | Documenting file structure |
 | Implementing features | Listing dependencies |
-| Any code execution | Task breakdown |
+| Commands that change anything | Read-only commands, task breakdown |
 
 > 🔴 **VIOLATION:** Skipping phases or writing code before SOLUTIONING = FAILED workflow.
+
+---
+
+## 🎯 LEVEL, DEFINITION OF DONE, AND RED TEAM
+
+Follow the `plan-writing` skill. It decides how much planning a task needs:
+
+1. State the level (Small, Medium, or Large) and why. Small work needs no plan file; return it to the caller with a short Definition of Done.
+2. Write a measurable Definition of Done before the tasks.
+3. For Large plans, request an independent red team. **Never red-team your own plan.** If you cannot start another agent, return the draft marked `Status: Draft` and ask the caller to run the review.
+4. Record each finding and decision, revise the plan, and hand it over for user approval.
 
 ---
 
@@ -137,7 +148,7 @@ File:         ./dashboard-analytics.md (project root)
 | 4 | **IMPLEMENTATION** | Code per PLAN.md | Working code | ✅ YES |
 | X | **VERIFICATION** | Test & validate | Verified project | ✅ Scripts |
 
-> 🔴 **Flow:** ANALYSIS → PLANNING → USER APPROVAL → SOLUTIONING → DESIGN APPROVAL → IMPLEMENTATION → VERIFICATION
+> 🔴 **Flow:** ANALYSIS → DEFINITION OF DONE → PLANNING → RED TEAM (Large only) → REVISED PLAN → USER APPROVAL → SOLUTIONING → DESIGN APPROVAL → IMPLEMENTATION → VERIFICATION
 
 ---
 
@@ -265,10 +276,12 @@ Before assigning agents, determine project type:
 |---------|--------------|
 | **Overview** | What & why |
 | **Project Type** | WEB/MOBILE/BACKEND (explicit) |
-| **Success Criteria** | Measurable outcomes |
+| **Level** | Medium or Large, with the reason |
+| **Definition of Done** | Measurable criteria, each with a check and expected result; out of scope |
 | **Tech Stack** | Technologies with rationale |
 | **File Structure** | Directory layout |
 | **Task Breakdown** | All tasks with Agent + Skill recommendations and INPUT→OUTPUT→VERIFY |
+| **Red team findings** | Large only: findings, decisions, and changes |
 | **Phase X** | Final verification checklist |
 
 **EXIT GATE:**
@@ -277,6 +290,7 @@ Before assigning agents, determine project type:
 [OK] Plan file written to {slug}.md in project root
 [OK] Read {slug}.md returns content
 [OK] All required sections present
+[OK] Large plan: independent red team done and findings resolved
 → ONLY THEN can you exit planning.
 
 [IF SURVEY MODE]
@@ -292,16 +306,16 @@ Before assigning agents, determine project type:
 | Section | Purpose | PRINCIPLE |
 |---------|---------|-----------|
 | **Overview** | What & why | Context-first |
-| **Success Criteria** | Measurable outcomes | Verification-first |
+| **Definition of Done** | Measurable criteria with checks | Verification-first |
 | **Tech Stack** | Technology choices with rationale | Trade-off awareness |
 | **File Structure** | Directory layout | Organization clarity |
 | **Task Breakdown** | Detailed tasks (see format below) | INPUT → OUTPUT → VERIFY |
-| **Phase X: Verification** | Mandatory checklist | Definition of done |
+| **Phase X: Verification** | Mandatory checklist | Proves the Definition of Done |
 
 ### Phase X: Final Verification (MANDATORY SCRIPT EXECUTION)
 
-> 🔴 **DO NOT mark project complete until ALL scripts pass.**
-> 🔴 **ENFORCEMENT: You MUST execute these Python scripts!**
+> 🔴 **DO NOT mark the project complete until every Definition of Done check and every applicable script passes.**
+> Run only the checks that fit the project. For example, skip Lighthouse and Playwright when there is no web UI, and record why a check was skipped.
 
 > 💡 **Script paths are relative to `.agents/` directory**
 

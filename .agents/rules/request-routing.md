@@ -1,6 +1,6 @@
 ---
 name: request-routing
-version: 1.0.1
+version: 1.1.0
 priority: P0
 trigger: always_on
 ---
@@ -20,12 +20,33 @@ trigger: always_on
 | **QUESTION**     | "what is", "how does", "explain"           | TIER 0 only                    | Text Response               |
 | **SURVEY/INTEL** | "analyze", "list files", "overview"        | TIER 0 + Explorer              | Session Intel (No File)     |
 | **SIMPLE CODE**  | "fix", "add", "change" (single file)       | TIER 0 + TIER 1 (lite)         | Inline Edit                 |
-| **COMPLEX CODE** | "build", "create", "implement", "refactor" | TIER 0 + TIER 1 (full) + Agent | **{task-slug}.md Required** |
+| **COMPLEX CODE** | "build", "create", "implement", "refactor" | TIER 0 + TIER 1 (full) + Agent | **{task-slug}.md for Medium/Large** |
 | **NEW APP**      | "new app", "from scratch", "build me a/an", multi-page | `project-planner` (loads `create`) → `orchestrator` | **{task-slug}.md + create** |
-| **DESIGN/UI**    | "design", "UI", "page", "dashboard"        | TIER 0 + TIER 1 + Agent        | **{task-slug}.md Required** |
+| **DESIGN/UI**    | "design", "UI", "page", "dashboard"        | TIER 0 + TIER 1 + Agent        | **{task-slug}.md for Medium/Large** |
 | **SLASH CMD**    | /create, /orchestrate, /debug              | Command-specific flow          | Variable                    |
 
 > 🔴 **NEW APP / scaffold from scratch:** route through `project-planner` or `orchestrator` (both load `create`), NOT a lone specialist like `frontend-specialist`. A specialist alone has no project-detection, tech-stack selection, or template knowledge — `create` does. Or run `/create`.
+
+---
+
+## 🏁 PLANNING BY RISK (BEFORE ANY CHANGE)
+
+State a provisional level and a one-sentence reason. Read-only investigation may come first. **Before the first edit, command with side effects, or push**, confirm the level against the real target files, commands, and systems. The user can change it.
+
+| Level | When | Required |
+| ----- | ---- | -------- |
+| **Small** | Few files, easy to undo, clear approach | 1-3 line Definition of Done in chat → do it → show evidence |
+| **Medium** | Several files in one module, or several approaches | `{task-slug}.md` with Definition of Done → self-review → user approval |
+| **Large** | Crosses modules, or anything high-risk | Detailed plan → independent red team → revised plan → user approval |
+
+**Always Large, even for one line:** money, payments, orders, or trading logic; authentication, permissions, or secrets; stored data, schemas, or migrations; deployment or production configuration; APIs or formats other code depends on; any path a project rule marks as high-risk. This includes **actions**, not only file edits: scripts, data commands, and pushes that deploy.
+
+- Only the user can skip the red team for high-risk work. When unsure, choose the higher level.
+- If the work grows or reaches the high-risk list midway, stop and move up a level.
+- Before reporting done, compare the changed files and the commands you ran with the high-risk list. If high-risk work skipped review, it is not done: stop, tell the user, and go through the full Large path. Ask before reverting anything.
+- Removing, skipping, or loosening tests or checks that protect high-risk code is high-risk too.
+
+Full protocol: `@[skills/plan-writing]`.
 
 ---
 
@@ -88,7 +109,7 @@ When auto-applying an agent, inform the user:
 | **ask**  | -                 | Focus on understanding. Ask questions.       |
 | **edit** | `orchestrator`    | Execute. Check `{task-slug}.md` first.       |
 
-> 🔴 **Edit mode:** If multi-file or structural change → Offer to create `{task-slug}.md`. For single-file fixes → Proceed directly.
-> Full Plan Mode (4-Phase) protocol lives in `code-rules.md`.
+> 🔴 **Edit mode:** Choose the level in Planning by Risk above. Small → proceed directly. Medium or Large → plan first, even for a single file on the high-risk list.
+> The planning protocol lives in the `plan-writing` skill.
 
 ---

@@ -19,6 +19,7 @@ Starting with `2026.5.13`, this project uses calendar versioning in `YYYY.M.D` f
 - **Breaking:** `manifest.json` schema `2.0.0` no longer has `workflows`.
 - `/orchestrate` uses the minimum specialists needed instead of always requiring three, and parallel writers must be isolated.
 - `/deploy` requires explicit approval before every deploy or rollback.
+- Planning now scales with risk. Small work needs a short Definition of Done; Medium needs an approved plan; Large or high-risk work also needs an independent red team and a revised plan.
 
 ## [Unreleased]
 

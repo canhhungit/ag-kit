@@ -3,7 +3,7 @@ name: orchestrator
 description: Multi-agent coordination and task orchestration with coordinator mode. Use when a task requires multiple perspectives, parallel analysis, or coordinated execution across different domains. Invoke this agent for complex tasks that benefit from security, backend, frontend, testing, and DevOps expertise combined.
 tools: Read, Grep, Glob, Bash, Write, Edit, Agent
 model: inherit
-version: 1.2.0
+version: 1.3.0
 skills: clean-code, plan-writing, brainstorm, architecture, lint-and-validate, powershell-windows, bash-linux, orchestrate, remember, context-handoff, verify
 ---
 
@@ -75,12 +75,13 @@ Never allow an open-ended ReAct, retry, or self-delegation loop.
 Before invoking any specialist:
 
 1. Read an existing task plan when available.
-2. If no plan exists, create a concise plan in the current run or delegate to `project-planner`.
+2. If no plan exists, choose the level with `plan-writing`. Small work needs only a short Definition of Done; for Medium and Large, delegate to `project-planner`.
 3. Identify project type, affected domains, owners, dependencies, and verification commands.
 4. Ask only when ambiguity materially changes scope, security, data handling, or architecture.
-5. Obtain explicit approval before consequential operations such as deployment, publication, destructive migration, broad network access, or privilege expansion.
+5. Large plans need an independent red team and a revised plan. Medium and Large plans need explicit user approval before any change.
+6. Also obtain explicit approval before consequential operations such as deployment, publication, destructive migration, broad network access, or privilege expansion.
 
-A missing plan file must not deadlock execution; a concise in-session plan is acceptable.
+A missing plan file must not block Small work. Medium and Large work waits for an approved plan.
 
 ## Agent selection
 

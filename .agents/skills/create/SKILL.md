@@ -3,9 +3,9 @@ name: create
 description: "Build a new application from a natural language request: detect project type, choose the stack, plan, scaffold, and coordinate specialist agents."
 when_to_use: "When creating a new application from scratch, selecting a tech stack, scaffolding a project, or when /create is invoked. NOT for changing an existing app; use enhance."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Agent
-version: 2.0.0
+version: 2.1.0
 requires_agents: orchestrator, project-planner
-requires_skills: design-spec, verify, brainstorm, preview
+requires_skills: plan-writing, design-spec, verify, brainstorm, preview
 artifact_outputs: implementation-plan, changed-files, verification-report
 ---
 
@@ -18,11 +18,11 @@ artifact_outputs: implementation-plan, changed-files, verification-report
 Treat any text typed after `/create` as the application request.
 
 1. **Analyze.** If the type of application, basic features, or users are unclear, ask with the `brainstorm` skill. Use sensible defaults for the rest.
-2. **Plan.** Use `project-planner` to pick the stack, structure, and tasks, and write `{task-slug}.md` in the project root.
-3. **Get approval.** Do not scaffold or install anything until the user approves the plan.
+2. **Plan.** Use `project-planner` with the `plan-writing` skill to set the Definition of Done first, then pick the stack, structure, and tasks in `{task-slug}.md`. A new app is at least Medium. It is Large, with an independent red team, when it includes anything on the high-risk list in `plan-writing`, such as sign-in, payments, stored user data, deployment, or a public API.
+3. **Get approval.** Do not scaffold or install anything until the user approves the revised plan.
 4. **Design source of truth (UI projects only).** Create `DESIGN.md` with the `design-spec` skill before building UI. Skip for headless, CLI, or API-only projects.
 5. **Build** with the matching specialists: schema, then API, then UI against the `DESIGN.md` tokens.
-6. **Verify** with the `verify` skill, then start the `preview` skill and give the user the URL.
+6. **Verify** every Definition of Done item with the `verify` skill, then start the `preview` skill and give the user the URL.
 
 To change an existing application, use `/enhance` instead.
 

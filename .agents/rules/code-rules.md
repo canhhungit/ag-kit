@@ -1,6 +1,6 @@
 ---
 name: code-rules
-version: 1.0.1
+version: 1.1.0
 priority: P0
 trigger: model_decision
 description: Apply when writing, building, refactoring, or fixing code — project-type agent routing, the Socratic Gate, Plan Mode phases, and the final checklist/scripts. Skip for pure questions or text-only responses.
@@ -26,7 +26,7 @@ description: Apply when writing, building, refactoring, or fixing code — proje
 
 ## 🛑 GLOBAL SOCRATIC GATE
 
-**MANDATORY: Every user request must pass through the Socratic Gate before ANY tool use or implementation.**
+**MANDATORY: Medium and Large work must pass through the Socratic Gate before implementation.** Read-only investigation may come first.
 
 | Request Type            | Strategy       | Required Action                                                   |
 | ----------------------- | -------------- | ----------------------------------------------------------------- |
@@ -34,7 +34,9 @@ description: Apply when writing, building, refactoring, or fixing code — proje
 | **Code Edit / Bug Fix** | Context Check  | Confirm understanding + ask impact questions                      |
 | **Vague / Simple**      | Clarification  | Ask Purpose, Users, and Scope                                     |
 | **Full Orchestration**  | Gatekeeper     | **STOP** subagents until user confirms plan details               |
-| **Direct "Proceed"**    | Validation     | **STOP** → Even if answers are given, ask 2 "Edge Case" questions |
+| **Plan approved**       | Execute        | Proceed. Ask again only if scope, DoD, or a risky step changes    |
+
+> **Small work skips this gate.** This takes precedence over the protocol below. Ask only when the answer changes the result and you cannot find it out yourself.
 
 **Protocol:**
 
@@ -45,12 +47,9 @@ description: Apply when writing, building, refactoring, or fixing code — proje
 
 ---
 
-## 🏁 Plan Mode (4-Phase)
+## 🏁 Plan Mode
 
-1. ANALYSIS → Research, questions
-2. PLANNING → `{task-slug}.md`, task breakdown
-3. SOLUTIONING → Architecture, design (NO CODE!)
-4. IMPLEMENTATION → Code + tests
+Choose Small, Medium, or Large with **Planning by Risk** in `request-routing.md`, then follow `@[skills/plan-writing]`. For Medium and Large: ANALYSIS → PLANNING → SOLUTIONING (no code) → IMPLEMENTATION → VERIFICATION.
 
 ---
 
@@ -69,7 +68,7 @@ description: Apply when writing, building, refactoring, or fixing code — proje
 
 **Rules:**
 
-- **Completion:** A task is NOT finished until `checklist.py` returns success.
+- **Completion:** When the user asks for final checks, they are finished only when the applicable checks in `checklist.py` pass. Other work is finished when its Definition of Done is proven.
 - **Reporting:** If it fails, fix the **Critical** blockers first (Security/Lint).
 
 **Available Scripts (10 total):**

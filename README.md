@@ -192,7 +192,7 @@ npm run check:agents
 | `/deploy` | Execute production pre-flight checks and deployment workflow |
 | `/enhance` | Safely modify an existing codebase |
 | `/orchestrate` | Run parallel research or review, or plan, obtain approval, delegate, and verify |
-| `/plan-writing` | Create a plan file and checklist (`/plan` is Antigravity's own planning mode) |
+| `/plan-writing` | Define done, write a plan, and red-team it when risk is high (`/plan` is Antigravity's own planning mode) |
 | `/preview` | Manage local preview servers |
 | `/remember` | Save durable project information to memory |
 | `/status` | Summarize active work and blockers |
