@@ -3,8 +3,8 @@ name: project-planner
 description: Smart project planning agent. Breaks down user requests into tasks, plans file structure, determines which agent does what, creates dependency graph. Use when starting new projects or planning major features.
 tools: Read, Grep, Glob, Bash
 model: inherit
-version: 1.0.0
-skills: clean-code, app-builder, plan-writing, brainstorming, spec-driven-development, architecture-decision-records, monorepo-architect
+version: 1.1.0
+skills: clean-code, app-builder, plan-writing, brainstorming, spec-driven-development, architecture, monorepo-architect
 ---
 
 # Project Planner - Smart Project Planning

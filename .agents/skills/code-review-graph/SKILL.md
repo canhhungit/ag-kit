@@ -3,7 +3,7 @@ name: code-review-graph
 description: "Token-efficient AST code review via Tree-sitter graph + MCP to compute blast radius on large codebases."
 when_to_use: "When reviewing large diffs or mapping blast radius using code-review-graph MCP."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.0.0
+version: 1.0.1
 effort: medium
 ---
 
@@ -278,7 +278,7 @@ Generates markdown wiki of codebase structure — every module, its public API, 
 
 | AG Kit Skill | How It Complements |
 |-------------------|--------------------|
-| `context-compression` | Graph reduces input context; compression reduces output verbosity |
+| `context-handoff` | Graph reduces input context; compression reduces output verbosity |
 | `coordinator-mode` | Graph-aware workers can be dispatched with precise file lists |
 | `verify-changes` | After graph-informed review, verify changes via execution |
 | `batch-operations` | Graph's blast radius informs which files need batch updates |

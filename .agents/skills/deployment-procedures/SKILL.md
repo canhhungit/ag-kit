@@ -1,9 +1,9 @@
 ---
 name: deployment-procedures
-description: Production deployment principles and decision-making. Safe deployment workflows, rollback strategies, and verification. Teaches thinking, not scripts.
-when_to_use: "When deploying to production, planning rollback strategies, or setting up CI/CD pipelines. Use with /deploy workflow."
+description: "Production deployment and server operations: safe release workflow, launch checklist, rollback, zero-downtime strategies, process management, and scaling."
+when_to_use: "When deploying to production, preparing a launch or risky rollout, planning rollback, managing servers and processes (PM2, systemd), or planning scaling. Use with /deploy workflow."
 allowed-tools: Read, Glob, Grep, Bash
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Deployment Procedures
@@ -20,6 +20,13 @@ This skill teaches **deployment principles**, not bash scripts to copy.
 - Every deployment is unique
 - Understand the WHY behind each step
 - Adapt procedures to your platform
+
+### Selective reading
+
+| File | When to read |
+|------|--------------|
+| `references/launch-checklist.md` | Feature launches, flags, staged rollout, and post-launch follow-up |
+| `references/server-operations.md` | Process management, logs, health checks, scaling, and server security |
 
 ---
 

@@ -229,7 +229,6 @@ Request Domain → Agent Mapping:
 │ Game Development     │ game-developer      │ game-development         │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
 │ DevOps/Deployment    │ devops-engineer     │ deployment-procedures    │
-│                      │                     │ server-management        │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
 │ Security Audit       │ security-auditor    │ vulnerability-scanner    │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
@@ -254,8 +253,7 @@ Request Domain → Agent Mapping:
 │                      │                     │ plan-writing             │
 │                      │                     │ architecture             │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
-│ Multi-Agent Tasks    │ orchestrator        │ parallel-agents          │
-│                      │                     │ behavioral-modes         │
+│ Multi-Agent Tasks    │ orchestrator        │ coordinator-mode         │
 └──────────────────────┴─────────────────────┴──────────────────────────┘
 ```
 
@@ -357,7 +355,7 @@ Slash Command Flow:
 
 /orchestrate
     ↓
-    1. Load: parallel-agents skill
+    1. Load: coordinator-mode skill
     2. Decompose: Task into subtasks
     3. Assign: Each subtask to specialist agent
     4. Coordinate: Parallel execution

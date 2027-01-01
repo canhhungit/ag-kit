@@ -9,7 +9,7 @@
 AG Kit is a modular Antigravity workspace system consisting of:
 
 - **20 Specialist Agents** — role-based AI personas and orchestration roles;
-- **113 Skills** — domain knowledge modules with progressive conditional loading;
+- **107 Skills** — domain knowledge modules with progressive conditional loading;
 - **13 Workflows** — slash-command procedures;
 - **7 Rules** — workspace routing, coding, security, design, and quick-reference constraints;
 - **Antigravity runtime layer** — contract, native hook, MCP helper, plugin builder, Doctor, schemas, and tests.
@@ -52,7 +52,7 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── manifest.lock.json        # Generated integrity lock
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
 ├── agent/                    # 20 specialist role definitions
-├── skills/                   # 113 progressive skills
+├── skills/                   # 107 progressive skills
 ├── workflows/                # 13 slash-command procedures
 ├── rules/                    # 7 workspace constraints
 ├── memory/                   # Persistent project context
@@ -99,14 +99,14 @@ Specialist AI personas for different domains.
 
 | Agent                    | Focus                      | Skills Used                                              |
 | ------------------------ | -------------------------- | -------------------------------------------------------- |
-| `orchestrator`           | Multi-agent coordination   | parallel-agents, coordinator-mode, memory-system, context-compression, verify-changes |
+| `orchestrator`           | Multi-agent coordination   | coordinator-mode, memory-system, context-handoff, verify-changes |
 | `project-planner`        | Discovery, task planning   | brainstorming, plan-writing, architecture                |
 | `frontend-specialist`    | Web UI/UX                  | frontend-design, nextjs-react-expert, tailwind-patterns |
 | `backend-specialist`     | API, business logic        | api-patterns, nodejs-best-practices, database-design     |
 | `database-architect`     | Schema, SQL                | database-design                                          |
 | `mobile-developer`       | iOS, Android, RN           | mobile-design                                            |
 | `game-developer`         | Game logic, mechanics      | game-development                                         |
-| `devops-engineer`        | CI/CD, Docker              | deployment-procedures, server-management                 |
+| `devops-engineer`        | CI/CD, Docker              | deployment-procedures                 |
 | `security-auditor`       | Security compliance        | vulnerability-scanner, red-team-tactics                  |
 | `penetration-tester`     | Offensive security         | red-team-tactics                                         |
 | `test-engineer`          | Testing strategies         | testing-patterns, tdd-workflow, webapp-testing           |
@@ -122,7 +122,7 @@ Specialist AI personas for different domains.
 
 ---
 
-## 🧩 Skills (113)
+## 🧩 Skills (107)
 
 Modular knowledge domains that agents can load on-demand based on task context. Each skill has a `when_to_use` frontmatter field for conditional/intelligent loading.
 
@@ -180,7 +180,6 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | Skill                   | Description               |
 | ----------------------- | ------------------------- |
 | `deployment-procedures` | CI/CD, deploy workflows   |
-| `server-management`     | Infrastructure management |
 | `observability-engineer` | Logs, tracing, metrics, probes |
 | `git-workflow`          | Conventional commits, PR hygiene |
 | `dependency-manager`    | Lockfiles, CVE audit, overrides |
@@ -193,7 +192,6 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `grafana-dashboards`    | Grafana dashboards & PromQL      |
 | `incident-responder`    | Incident triage & runbooks       |
 | `ci-cd-quality-gates`   | Automated CI/CD quality gates    |
-| `shipping-launch-checklist` | Pre-launch production checklist |
 | `cloudflare`              | Cloudflare Workers, R2, D1, KV, WAF    |
 | `durable-objects`         | Stateful coordination on Cloudflare    |
 | `nextjs-on-cloudflare`    | Deploying Next.js on Cloudflare Workers |
@@ -230,7 +228,6 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | --------------- | -------------------------- |
 | `app-builder`   | Full-stack app scaffolding |
 | `architecture`  | System design patterns     |
-| `architecture-decision-records` | ADR trade-offs & records |
 | `reverse-engineer-anything` | Authorized reverse engineering & clean-room specs |
 | `microservices-patterns` | Service boundaries, resilience  |
 | `event-sourcing-architect` | Event stores, projections     |
@@ -276,10 +273,9 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | ------------------------- | ----------------------------------------------------------- |
 | `coordinator-mode`        | Multi-agent orchestration with parallel workers & synthesis  |
 | `memory-system`           | Persistent cross-session memory with MEMORY.md index        |
-| `context-compression`     | Auto-compress context in long sessions                      |
+| `context-handoff`         | Session checkpoint across compaction & session switches     |
 | `verify-changes`          | Prove code works by running it, not just inspecting         |
 | `batch-operations`        | Multi-file pattern-based modifications                      |
-| `simplify-code`           | Reduce over-engineered complexity                           |
 | `skillify`                | Auto-create skills from repetitive workflows                |
 | `find-skills`             | Discover & evaluate skills via skills.sh / npx skills       |
 | `code-review-graph`       | Token-efficient code review via Tree-sitter AST + MCP       |
@@ -289,8 +285,6 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | Skill                     | Description               |
 | ------------------------- | ------------------------- |
 | `clean-code`              | Coding standards (Global) |
-| `behavioral-modes`        | Agent personas            |
-| `parallel-agents`         | Multi-agent patterns      |
 | `mcp-builder`             | Model Context Protocol    |
 | `documentation-templates` | Doc formats               |
 | `i18n-localization`       | Internationalization      |
@@ -361,7 +355,7 @@ allowed-tools: Read, Grep, Glob
 
 ## 🛠️ Runtime Scripts
 
-AG Kit includes **7 user-facing top-level utilities**, **2 internal registry/runner modules**, **4 Antigravity runtime utilities**, and **26 skill-level scripts**.
+AG Kit includes **7 user-facing top-level utilities**, **2 internal registry/runner modules**, **4 Antigravity runtime utilities**, and **28 skill-level scripts**.
 
 ### Toolkit utilities
 
@@ -427,11 +421,11 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | Metric              | Value                             |
 | ------------------- | --------------------------------- |
 | **Total Agents**    | 20 (1 major upgrade in 2026.5.13) |
-| **Total Skills**    | 113                                |
+| **Total Skills**    | 107                                |
 | **Total Workflows** | 13 (+2 new in 2026.5.13)          |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |
-| **Total Skill Scripts** | 26                              |
+| **Total Skill Scripts** | 28                              |
 | **Coverage**        | Web, API, mobile, security, quality, runtime, orchestration |
 | **Token Efficiency**| Reduced via conditional skill loading |
 

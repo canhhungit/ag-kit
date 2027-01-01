@@ -204,8 +204,8 @@ eval(user_input)
 
     def test_orchestration_guidance_is_antigravity_first_and_bounded(self):
         orchestrator = (TOOLKIT / "agent/orchestrator.md").read_text("utf-8")
-        parallel = (TOOLKIT / "skills/parallel-agents/SKILL.md").read_text("utf-8")
-        combined = orchestrator + "\n" + parallel
+        coordinator = (TOOLKIT / "skills/coordinator-mode/SKILL.md").read_text("utf-8")
+        combined = orchestrator + "\n" + coordinator
 
         self.assertNotIn("Claude Code's native Agent Tool", combined)
         self.assertNotIn("Claude orchestrates autonomously", combined)

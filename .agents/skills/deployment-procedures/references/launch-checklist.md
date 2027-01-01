@@ -1,11 +1,3 @@
----
-name: shipping-launch-checklist
-description: "Pre-launch and rollout checklist—feature flags, thresholds, rollback, monitoring, and comms. Use before production releases or risky deploys."
-allowed-tools: Read, Glob, Grep
-when_to_use: "Pre-launch and rollout checklist—feature flags, thresholds, rollback, monitoring, and comms. Use before production releases or risky deploys."
-version: 1.0.0
----
-
 # Shipping and launch checklist
 
 ## Pre-launch
@@ -37,4 +29,4 @@ version: 1.0.0
 
 ## Related
 
-`deployment-procedures`, `observability-engineer`, `incident-responder`
+`observability-engineer`, `incident-responder`

@@ -25,7 +25,7 @@
     "orchestration": {
       "workflows": ["coordinate", "orchestrate"],
       "agents": ["orchestrator", "project-planner", "security-auditor", "test-engineer"],
-      "skills": ["coordinator-mode", "parallel-agents", "intelligent-routing", "verify-changes"]
+      "skills": ["coordinator-mode", "intelligent-routing", "verify-changes"]
     },
     "plugin": {
       "builder": ".agents/hooks/build-plugin.mjs",

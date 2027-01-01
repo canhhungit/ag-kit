@@ -1,0 +1,3 @@
+# Context checkpoint policy
+
+When context pressure is visible or compaction is imminent, use the `context-handoff` skill. If authoritative model context usage is available and >=95%, prioritize a brief, safe `.ai-session/SESSION.md` handoff before any further large tool output. Never invent a context percentage when unavailable. Do not assume the skill can call `/compact`; use the host's native compaction mechanism and do not report success until it actually occurs. Keep the checkpoint local, concise, accurate, and free of credentials, API keys, private tokens, and personal customer data. On fresh sessions, read the checkpoint if present, then verify actual repository status before continuing.

@@ -2,8 +2,8 @@
 name: architecture
 description: Architectural decision-making framework. Requirements analysis, trade-off evaluation, ADR documentation. Use when making architecture decisions or analyzing system design.
 when_to_use: "When making architectural decisions, evaluating trade-offs, writing ADRs, or analyzing system design. NOT for direct code implementation."
-allowed-tools: Read, Glob, Grep
-version: 1.0.0
+allowed-tools: Read, Write, Edit, Glob, Grep
+version: 1.1.0
 ---
 
 # Architecture Decision Framework
@@ -18,6 +18,7 @@ version: 1.0.0
 |------|-------------|--------------|
 | `context-discovery.md` | Questions to ask, project classification | Starting architecture design |
 | `trade-off-analysis.md` | ADR templates, trade-off framework | Documenting decisions |
+| `adr-guide.md` | Full ADR templates, lifecycle, index, review process | Writing or maintaining ADRs |
 | `pattern-selection.md` | Decision trees, anti-patterns | Choosing patterns |
 | `examples.md` | MVP, SaaS, Enterprise examples | Reference implementations |
 | `patterns-reference.md` | Quick lookup for patterns | Pattern comparison |

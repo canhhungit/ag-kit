@@ -3,8 +3,7 @@
         "name": "orchestrator",
         "description": "Multi-agent coordination",
         "skills": [
-            "parallel-agents",
-            "behavioral-modes"
+            "coordinator-mode"
         ]
     },
     {
@@ -60,8 +59,7 @@
         "name": "devops-engineer",
         "description": "CI/CD, Docker",
         "skills": [
-            "deployment-procedures",
-            "server-management"
+            "deployment-procedures"
         ]
     },
     {

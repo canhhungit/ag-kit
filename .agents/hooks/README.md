@@ -70,7 +70,7 @@ AG Kit uses the existing Antigravity-native workflows:
 - `/coordinate` for parallel read/research and synthesis;
 - `/orchestrate` for plan approval followed by specialist implementation;
 - `.agents/agent/*.md` as role definitions;
-- `coordinator-mode`, `parallel-agents`, `intelligent-routing`, and `verify-changes` as orchestration skills.
+- `coordinator-mode`, `intelligent-routing`, and `verify-changes` as orchestration skills.
 
 Antigravity's `/agents` and `/tasks` views remain the runtime source of truth for active work. AG Kit does not create a second scheduler.
 
