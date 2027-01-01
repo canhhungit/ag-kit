@@ -1,5 +1,5 @@
 <!-- context-handoff:managed -->
-# SESSION.md - Project continuation checkpoint
+# Project continuation checkpoint
 
 > Local working notes. This is not a complete memory or a verified source of truth.
 > Do not store secrets, tokens, passwords, customer PII, or raw private logs here.

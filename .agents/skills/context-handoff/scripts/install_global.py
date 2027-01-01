@@ -93,10 +93,21 @@ def install_antigravity(home):
         raise ValueError('Existing Antigravity hook name collision')
     doc[NAME] = {'SessionStart': [{'type': 'command',
                                   'command': hook_cmd(dst, 'antigravity-session-start'),
-                                  'timeout': 5}]}
+                                  'timeout': 5}],
+                 'PreInvocation': [{'type': 'command',
+                                   'command': hook_cmd(dst, 'antigravity-pre-invocation'),
+                                   'timeout': 5}]}
     write_json(path, doc)
-    print('Antigravity: global skill, always-on rule and safe SessionStart hook installed.')
-    print('Antigravity: exact 95% threshold is not configurable with its documented hooks.')
+    print('Antigravity: global skill, always-on rule, SessionStart hook, and periodic checkpoint reminder installed.')
+    print('Antigravity: the reminder counts model calls; hooks do not receive the context percentage.')
+
+
+def drop_allowed_tools(skill_file):
+    """Claude Code treats allowed-tools as pre-approval, so never install it there."""
+    text = skill_file.read_text(encoding='utf8')
+    head, sep, body = text.partition('\n---\n')
+    lines = [line for line in head.split('\n') if not line.startswith('allowed-tools:')]
+    skill_file.write_text('\n'.join(lines) + sep + body, encoding='utf8')
 
 
 def add_claude_hook(hooks, name, command):
@@ -115,6 +126,7 @@ def add_claude_hook(hooks, name, command):
 
 def install_claude(home):
     dst = install_skill(home / '.claude' / 'skills')
+    drop_allowed_tools(dst / 'SKILL.md')
     write_managed_block(home / '.claude' / 'CLAUDE.md',
                         (ROOT / 'assets' / 'GLOBAL_RULE.md').read_text(encoding='utf8'))
     path = home / '.claude' / 'settings.json'

@@ -4,7 +4,7 @@
 
 ### Added
 
-- Added the `context-handoff` skill for session checkpoints across context compaction.
+- Added the `context-handoff` skill for session checkpoints across context compaction: one file per agent, milestone-based saving, and an Antigravity reminder hook.
 - Added `enhance`, `preview`, and `status` skills.
 
 ### Changed

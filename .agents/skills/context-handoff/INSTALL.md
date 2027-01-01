@@ -29,15 +29,15 @@ python3 scripts/install_global.py --targets codex
 
 Config files are merged instead of replaced. The installer creates `.bak-...` files for modified configs. Do not run the installer with elevated privileges.
 
-## Exact 95% limitations
+## Compaction limits
 
 - Codex: `model_post_turn_compact_threshold_percent = 95` triggers after a turn; earlier native compaction can still occur during a turn.
 - Claude Code: `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=95` is subject to native limits and may compact below 95%.
-- Antigravity: native auto-compaction is supported, but no documented exact 95% trigger in its public skills/hooks interface. The rule is best-effort; it cannot call `/compact` by itself.
+- Antigravity: native auto-compaction can start before 95%, and hooks do not receive the context percentage. The installed PreInvocation hook therefore counts model calls and reminds the agent at the start of the next turn after 40 without a fresh checkpoint, or mid-turn after 80. Models may ignore a mid-turn reminder because it appears next to tool output, so saving at milestones remains the main mechanism. Set `CONTEXT_HANDOFF_REMIND_EVERY` to change it, or `0` to turn it off. The Antigravity CLI also supports `AGY_CLI_AUTO_COMPACT_OVERRIDE` (for example `80%`).
 
 ## Checkpoint behavior
 
-Claude Code's `PostCompact` hook writes a managed `.ai-session/SESSION.md` inside the project using the compact summary; global instructions ask other agents to create or read the same checkpoint when appropriate. Files are kept out of Git by adding `.ai-session/` to that repository's private `.git/info/exclude`, where possible. No project `.gitignore` changes are made. Inspect every checkpoint for private data before sharing; redaction is only best-effort.
+Each agent writes its own file in `.ai-session/`: `SESSION-claude.md`, `SESSION-antigravity.md`, or `SESSION-codex.md`. Claude Code's `PostCompact` hook writes its file from the compact summary. New sessions are told about every existing checkpoint, including the older shared `SESSION.md`. Files are kept out of Git by adding `.ai-session/` to that repository's private `.git/info/exclude`, where possible. No project `.gitignore` changes are made. Inspect every checkpoint for private data before sharing; redaction is only best-effort.
 
 For an immediate check, in a new chat with the coding agent ask:
 
