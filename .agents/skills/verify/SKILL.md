@@ -1,13 +1,16 @@
 ---
-name: verify-changes
-description: Prove code works by running it, not just checking it exists. Verification through execution rather than inspection. Use after writing or modifying code to ensure it actually functions correctly.
-when_to_use: "After writing code, completing a feature, or fixing a bug. When the user says 'does this work?', 'test this', 'verify', or when /verify workflow is invoked. NOT for writing new code — for proving existing code works."
+name: verify
+description: "Prove code works by running it, not just checking it exists, and report the actual output as evidence."
+when_to_use: "After writing code, completing a feature, or fixing a bug; when the user says 'does this work?', 'test this', or 'verify'; or when /verify is invoked. NOT for writing new code."
 allowed-tools: Read, Bash, Grep, Glob
-version: 1.0.0
+version: 2.0.0
+requires_agents: test-engineer
+requires_skills: lint-and-validate
+artifact_outputs: verification-report
 effort: medium
 ---
 
-# Verify Changes — Prove Code Works
+# Verify — Prove Code Works
 
 > "Code that exists" ≠ "Code that works." This skill ensures changes are verified through execution.
 
@@ -20,6 +23,10 @@ effort: medium
 ```
 
 ---
+
+## Running /verify
+
+Treat any text typed after `/verify` as the target. With no target, verify the most recent changes in this session. Run linting and static checks with the `lint-and-validate` skill, test error paths as well as the happy path, and list anything that could not be verified.
 
 ## Verification Protocol
 
@@ -125,4 +132,4 @@ python script.py --test
 | `frontend-design` → UI changes | Render in browser, check console |
 | `backend-specialist` → API changes | curl endpoints, check responses |
 | `database-design` → Schema changes | Run migrations, query data |
-| `testing-patterns` → New tests | Run test suite, check coverage |
+| `test` → New tests | Run test suite, check coverage |

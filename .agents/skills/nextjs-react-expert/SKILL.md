@@ -3,7 +3,7 @@ name: nextjs-react-expert
 description: "React & Next.js performance optimization (Vercel Engineering): eliminate waterfalls, cut bundle size, optimize SSR/client rendering."
 when_to_use: "When optimizing React/Next.js performance, bundle size, waterfalls, or auditing React rendering bottlenecks."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Next.js & React Performance Expert
@@ -113,10 +113,10 @@ version: 1.0.0
 | ----------------------- | --------------------------------- |
 | API design patterns     | `@[skills/api-patterns]`          |
 | Database optimization   | `@[skills/database-design]`       |
-| Testing strategies      | `@[skills/testing-patterns]`      |
+| Testing strategies      | `@[skills/test]`      |
 | UI/UX design principles | `@[skills/frontend-design]`       |
 | TypeScript patterns     | `@[skills/typescript-advanced-types]` |
-| Deployment & DevOps     | `@[skills/deployment-procedures]` |
+| Deployment & DevOps     | `@[skills/deploy]` |
 
 ---
 

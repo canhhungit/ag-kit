@@ -1,7 +1,7 @@
 {
   "name": "ag-kit",
   "version": "2026.8.31",
-  "description": "Antigravity-first AI agent engineering kit with rules, skills, workflows, orchestration, MCP guidance, and safety hooks",
+  "description": "Antigravity-first AI agent engineering kit with rules, skills, slash commands, orchestration, MCP guidance, and safety hooks",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/vudovn/ag-kit.git"

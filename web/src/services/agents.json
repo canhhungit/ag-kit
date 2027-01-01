@@ -3,14 +3,14 @@
         "name": "orchestrator",
         "description": "Multi-agent coordination",
         "skills": [
-            "coordinator-mode"
+            "orchestrate"
         ]
     },
     {
         "name": "project-planner",
         "description": "Discovery, task planning",
         "skills": [
-            "brainstorming",
+            "brainstorm",
             "plan-writing",
             "architecture"
         ]
@@ -59,7 +59,7 @@
         "name": "devops-engineer",
         "description": "CI/CD, Docker",
         "skills": [
-            "deployment-procedures"
+            "deploy"
         ]
     },
     {
@@ -81,7 +81,7 @@
         "name": "test-engineer",
         "description": "Testing strategies",
         "skills": [
-            "testing-patterns",
+            "test",
             "tdd-workflow",
             "webapp-testing"
         ]
@@ -90,7 +90,7 @@
         "name": "debugger",
         "description": "Root cause analysis",
         "skills": [
-            "systematic-debugging"
+            "debug"
         ]
     },
     {
@@ -120,7 +120,7 @@
         "description": "Requirements, user stories",
         "skills": [
             "plan-writing",
-            "brainstorming"
+            "brainstorm"
         ]
     },
     {
@@ -128,7 +128,7 @@
         "description": "Strategy, backlog, MVP",
         "skills": [
             "plan-writing",
-            "brainstorming"
+            "brainstorm"
         ]
     },
     {
@@ -136,7 +136,7 @@
         "description": "E2E testing, CI pipelines",
         "skills": [
             "webapp-testing",
-            "testing-patterns"
+            "test"
         ]
     },
     {

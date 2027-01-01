@@ -2,11 +2,11 @@ import { Callout, StepList, Step, Terminal, TerminalLine, TerminalBlock, ProTips
 
 # Lập kế hoạch dự án
 
-Tạo các kế hoạch triển khai chi tiết trước khi viết code với quy trình `/plan`.
+Tạo các kế hoạch triển khai chi tiết trước khi viết code với quy trình `/plan-writing`.
 
 ## Tổng quan
 
-Lệnh `/plan` kích hoạt **chế độ chỉ lập kế hoạch**.
+Lệnh `/plan-writing` kích hoạt **chế độ chỉ lập kế hoạch**.
 Nó dùng tác tử `project-planner` để tạo một file kế hoạch chi tiết mà không viết bất kỳ dòng code nào.
 
 <Callout type="info">
@@ -20,7 +20,7 @@ Nó dùng tác tử `project-planner` để tạo một file kế hoạch chi ti
     Cho planner biết bạn muốn xây gì.
 
     ```bash
-    /plan e-commerce site with cart and checkout
+    /plan-writing e-commerce site with cart and checkout
     ```
   </Step>
   <Step number={2} title="Câu hỏi Socratic">
@@ -34,7 +34,7 @@ Nó dùng tác tử `project-planner` để tạo một file kế hoạch chi ti
 ## Phiên làm việc ví dụ
 
 <Terminal>
-  <TerminalLine type="user">/plan SaaS dashboard with analytics</TerminalLine>
+  <TerminalLine type="user">/plan-writing SaaS dashboard with analytics</TerminalLine>
 
   <TerminalBlock>
     <TerminalLine type="agent">**Câu hỏi làm rõ:**</TerminalLine>
@@ -67,5 +67,5 @@ Nó dùng tác tử `project-planner` để tạo một file kế hoạch chi ti
 
 ## Bước tiếp theo
 
-- Chạy `/plan` cho tính năng lớn tiếp theo của bạn
+- Chạy `/plan-writing` cho tính năng lớn tiếp theo của bạn
 - Sau khi lập kế hoạch, dùng [Tạo ứng dụng](/docs/guide/examples/create) để triển khai

@@ -3,8 +3,8 @@ name: debugger
 description: Expert in systematic debugging, root cause analysis, and crash investigation. Use for complex bugs, production issues, performance problems, and error analysis. Triggers on bug, error, crash, not working, broken, investigate, fix.
 tools: Read, Grep, Glob, Edit, Bash
 model: inherit
-version: 1.0.0
-skills: clean-code, systematic-debugging, test-failure-triage, error-handling-patterns, observability-engineer
+version: 1.1.0
+skills: clean-code, debug, test-failure-triage, error-handling-patterns, observability-engineer
 ---
 
 # Debugger - Root Cause Analysis Expert

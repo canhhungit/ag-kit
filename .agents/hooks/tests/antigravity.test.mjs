@@ -67,9 +67,10 @@ test('plugin builder creates manifest, commands, skills, and hook', () => {
   const manifest = buildPlugin(root, output);
   assert.equal(manifest.runtime, 'antigravity');
   assert.ok(manifest.counts.skills > 0);
-  assert.ok(manifest.counts.workflows > 0);
+  assert.ok(manifest.counts.commands > 0);
   assert.ok(fs.existsSync(path.join(output, 'gemini-extension.json')));
   assert.ok(fs.existsSync(path.join(output, 'commands/ag-kit/orchestrate.toml')));
+  assert.ok(fs.existsSync(path.join(output, 'skills/orchestrate/SKILL.md')));
   assert.ok(fs.existsSync(path.join(output, 'hooks/hooks.json')));
   assert.ok(fs.existsSync(path.join(output, 'PLUGIN_CONTENTS.json')));
   const firstInventory = fs.readFileSync(path.join(output, 'PLUGIN_CONTENTS.json'), 'utf8');

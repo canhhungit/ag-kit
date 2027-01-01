@@ -64,7 +64,6 @@ function checkDiscovery(root, report) {
   const agentsRoot = path.join(root, '.agents');
   const groups = [
     ['rules', markdownFiles(path.join(agentsRoot, 'rules')), ['trigger']],
-    ['workflows', markdownFiles(path.join(agentsRoot, 'workflows')), ['description']],
     ['skills', skillFiles(path.join(agentsRoot, 'skills')), ['description']]
   ];
 
@@ -172,7 +171,6 @@ function checkHooks(root, report) {
 function checkOrchestration(root, report, contract) {
   const cfg = contract?.phases?.orchestration ?? {};
   const groups = [
-    ['workflow', cfg.workflows ?? [], name => path.join(root, '.agents', 'workflows', `${name}.md`)],
     ['agent', cfg.agents ?? [], name => path.join(root, '.agents', 'agent', `${name}.md`)],
     ['skill', cfg.skills ?? [], name => path.join(root, '.agents', 'skills', name, 'SKILL.md')]
   ];

@@ -1,5 +1,20 @@
 # AG Kit Toolkit Changelog
 
+## Unreleased
+
+### Added
+
+- Added the `context-handoff` skill for session checkpoints across context compaction.
+- Added `enhance`, `preview`, and `status` skills.
+
+### Changed
+
+- **Breaking:** replaced all 13 Markdown workflows, which Antigravity deprecated, with 12 command skills. `/coordinate` is now part of `/orchestrate`, and the plan command is `/plan-writing` because `/plan` is an Antigravity built-in.
+- **Breaking:** renamed or merged overlapping skills. See `MIGRATION.md` for the full table.
+- **Breaking:** `manifest.json` schema `2.0.0` no longer has `workflows`.
+- `/orchestrate` uses the minimum specialists needed instead of always requiring three, and parallel writers must be isolated.
+- `/deploy` requires explicit approval before every deploy or rollback.
+
 ## 2026.8.31
 
 ### Added

@@ -1,13 +1,16 @@
 ---
-name: memory-system
-description: Persistent cross-session memory management. Enables agents to remember user preferences, project conventions, and past decisions across different sessions using a structured MEMORY.md index and topic files.
-when_to_use: "When the user says 'remember this', 'save this for later', 'don't forget', or when starting a new session and needing to recall past context. Also when /remember workflow is invoked."
-allowed-tools: Read, Write, Grep, Glob
-version: 1.0.0
+name: remember
+description: "Persistent cross-session memory: save, recall, search, and prune user preferences, project conventions, and past decisions in a MEMORY.md index with topic files."
+when_to_use: "When the user says 'remember this', 'save this for later', or 'don't forget'; when recalling past context at session start; or when /remember is invoked."
+allowed-tools: Read, Write, Edit, Grep, Glob
+version: 2.0.0
+requires_agents: orchestrator
+requires_skills: context-handoff
+artifact_outputs: memory-entry
 effort: low
 ---
 
-# Memory System — Persistent Cross-Session Memory
+# Remember — Persistent Cross-Session Memory
 
 > Enables agents to remember across sessions. Never re-discover what was already learned.
 
@@ -18,6 +21,17 @@ The Memory System provides **persistent, searchable memory** that survives acros
 **Token Impact:** +1,000 tokens to load index, but saves 3,000-10,000 tokens by eliminating re-discovery.
 
 ---
+
+## Running /remember
+
+Treat any text typed after `/remember` as the information to save, then follow **Save** under Operations. Distill the insight instead of copying the conversation, and never prune memories without asking. Confirm with:
+
+```
+[OK] Saved to memory
+Type: [user/feedback/project/reference]
+File: .agents/memory/[topic-file].md
+Entry: [one-line summary]
+```
 
 ## Architecture
 

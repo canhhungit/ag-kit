@@ -4,7 +4,7 @@
 
 ### `validate_kit.py`
 
-Self-validates the `.agents/` package. It checks JSON, strict SemVer frontmatter, workflow/agent/skill references, manifest and lock synchronization, generated dependency docs, memory contracts, local Markdown links, Python syntax, referenced script paths, and documented inventory counts.
+Self-validates the `.agents/` package. It checks JSON, strict SemVer frontmatter, agent/skill references, manifest and lock synchronization, generated dependency docs, memory contracts, local Markdown links, Python syntax, referenced script paths, and documented inventory counts.
 
 ```bash
 python .agents/scripts/validate_kit.py
@@ -23,7 +23,7 @@ python .agents/scripts/generate_manifest.py --check
 
 ### `dependency_graph.py`
 
-Builds `DEPENDENCY_GRAPH.md` from workflow and agent dependencies. Use `--check` to verify that the generated graph is current.
+Builds `DEPENDENCY_GRAPH.md` from command skill and agent dependencies. Use `--check` to verify that the generated graph is current.
 
 ```bash
 python .agents/scripts/dependency_graph.py

@@ -47,18 +47,22 @@ function tomlMultiline(value) {
   return `'''\n${value.replace(/'''/g, "'\\''")}\n'''`;
 }
 
-function convertWorkflows(root, output) {
-  const source = path.join(root, '.agents', 'workflows');
+// Namespaced commands (/ag-kit:<name>) for runtimes that do not expose skills as slash commands.
+function buildCommands(root, output) {
+  const source = path.join(root, '.agents', 'skills');
   const destination = path.join(output, 'commands', 'ag-kit');
   fs.mkdirSync(destination, {recursive: true});
   let count = 0;
-  for (const name of fs.readdirSync(source).filter(item => item.endsWith('.md')).sort()) {
-    const text = fs.readFileSync(path.join(source, name), 'utf8');
-    const commandName = name.replace(/\.md$/, '');
-    const description = frontmatterDescription(text) || `Run AG Kit workflow ${commandName}`;
-    const prompt = `${text}\n\nUser arguments: {{args}}`;
+  for (const name of fs.readdirSync(source).sort()) {
+    const file = path.join(source, name, 'SKILL.md');
+    if (!fs.existsSync(file)) continue;
+    const text = fs.readFileSync(file, 'utf8');
+    const meta = text.slice(0, text.indexOf('\n---\n', 4) + 1);
+    if (!/^requires_agents:/m.test(meta)) continue;
+    const description = frontmatterDescription(text) || `Run the AG Kit ${name} skill`;
+    const prompt = `Read and follow the AG Kit skill at skills/${name}/SKILL.md.\n\nUser arguments: {{args}}`;
     fs.writeFileSync(
-      path.join(destination, `${commandName}.toml`),
+      path.join(destination, `${name}.toml`),
       `description = ${tomlString(description)}\nprompt = ${tomlMultiline(prompt)}\n`,
       'utf8'
     );
@@ -98,7 +102,7 @@ export function buildPlugin(root, output) {
     skills: copyTree(path.join(root, '.agents', 'skills'), path.join(output, 'skills')),
     agents: copyTree(path.join(root, '.agents', 'agent'), path.join(output, 'agents')),
     rules: copyTree(path.join(root, '.agents', 'rules'), path.join(output, 'rules')),
-    workflows: convertWorkflows(root, output)
+    commands: buildCommands(root, output)
   };
 
   fs.mkdirSync(path.join(output, 'hooks'), {recursive: true});

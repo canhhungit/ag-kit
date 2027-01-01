@@ -4,12 +4,8 @@
         "description": "Socratic discovery"
     },
     {
-        "command": "/coordinate",
-        "description": "Advanced multi-agent coordination"
-    },
-    {
         "command": "/create",
-        "description": "Create new features"
+        "description": "Create a new application"
     },
     {
         "command": "/debug",
@@ -28,7 +24,7 @@
         "description": "Multi-agent coordination"
     },
     {
-        "command": "/plan",
+        "command": "/plan-writing",
         "description": "Task breakdown"
     },
     {

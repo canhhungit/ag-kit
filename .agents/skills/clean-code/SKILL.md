@@ -3,7 +3,7 @@ name: clean-code
 description: Pragmatic coding standards - concise, direct, no over-engineering, no unnecessary comments
 when_to_use: "Always active for ALL code writing. Enforces concise, direct coding standards, testing pyramid, and performance best practices."
 allowed-tools: Read, Write, Edit
-version: 2.0.0
+version: 2.0.1
 priority: CRITICAL
 ---
 
@@ -157,7 +157,7 @@ File to edit: UserService.ts
 | **seo-specialist** | SEO Check | `python .agents/skills/seo-fundamentals/scripts/seo_checker.py .` |
 | **seo-specialist** | GEO Check | `python .agents/skills/geo-fundamentals/scripts/geo_checker.py .` |
 | **performance-optimizer** | Lighthouse | `python .agents/skills/performance-profiling/scripts/lighthouse_audit.py <url>` |
-| **test-engineer** | Test Runner | `python .agents/skills/testing-patterns/scripts/test_runner.py .` |
+| **test-engineer** | Test Runner | `python .agents/skills/test/scripts/test_runner.py .` |
 | **test-engineer** | Playwright | `python .agents/skills/webapp-testing/scripts/playwright_runner.py <url>` |
 | **Any agent** | Lint Check | `python .agents/skills/lint-and-validate/scripts/lint_runner.py .` |
 | **Any agent** | Type Coverage | `python .agents/skills/lint-and-validate/scripts/type_coverage.py .` |

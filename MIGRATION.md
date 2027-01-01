@@ -2,6 +2,43 @@
 
 This guide covers upgrades across AG Kit releases, including the Antigravity-native runtime layer and subsequent feature releases up to `2026.8.31`.
 
+## Upgrading from `2026.8.31` (unreleased)
+
+Antigravity deprecated Markdown workflows, so AG Kit commands are now skills. Commands such as `/debug` and `/deploy` work as before, with two exceptions:
+
+- `/coordinate` is now part of `/orchestrate`.
+- `/plan` is reserved by Antigravity for its own planning mode, which also hid the old `/plan` workflow. Use `/plan-writing` to create an AG Kit plan file.
+
+| Previous name | Now |
+| --- | --- |
+| `brainstorming`, `/brainstorm` workflow | `brainstorm` |
+| `/plan` workflow | `plan-writing` (`/plan-writing`) |
+| `systematic-debugging`, `/debug` workflow | `debug` |
+| `verify-changes`, `/verify` workflow | `verify` |
+| `memory-system`, `/remember` workflow | `remember` |
+| `testing-patterns`, `/test` workflow | `test` |
+| `deployment-procedures`, `/deploy` workflow | `deploy` |
+| `shipping-launch-checklist`, `server-management` | `deploy/references/` |
+| `app-builder`, `/create` workflow | `create` |
+| `coordinator-mode`, `parallel-agents`, `/orchestrate` and `/coordinate` workflows | `orchestrate` |
+| `/enhance`, `/preview`, `/status` workflows | `enhance`, `preview`, `status` |
+| `simplify-code` | `sonar-code-quality` |
+| `architecture-decision-records` | `architecture/adr-guide.md` |
+| `context-compression` | `context-handoff` |
+| `behavioral-modes` | Removed |
+
+What to do:
+
+1. Update custom agents, rules, or prompts that use a previous name.
+2. Move your own files from `.agents/workflows/<name>.md` to `.agents/skills/<name>/SKILL.md`, with `name`, `description`, `when_to_use`, `allowed-tools`, and `version` frontmatter.
+3. Replace `$ARGUMENTS` in them. Skills do not expand it; refer to the text typed after the command.
+
+`ag-kit update` removes old workflow files you never edited and keeps the ones you changed. If a kept workflow shares a name with a skill, Antigravity runs the skill. `validate_kit.py` reports remaining workflow files as warnings.
+
+The generated `manifest.json` uses schema `2.0.0`: `workflows` and the `workflowApi` contract are gone, and command skills carry `command`, `requires`, and `artifactOutputs`.
+
+---
+
 ## Upgrading to `2026.8.31`
 
 ### What changes in `2026.8.31`
@@ -72,8 +109,8 @@ Expected result:
 
 Open the project as a trusted Antigravity workspace and verify:
 
-1. `.agents/rules/`, `.agents/skills/`, and `.agents/workflows/` are discovered;
-2. `/coordinate` and `/orchestrate` are available;
+1. `.agents/rules/` and `.agents/skills/` are discovered;
+2. `/debug` and `/orchestrate` are available;
 3. a normal command such as `npm test` is allowed;
 4. the safety hook blocks a mocked destructive payload:
 
@@ -149,7 +186,8 @@ After rollback, reopen Antigravity so it reloads the previous workspace configur
 
 | Area | Migration impact |
 | --- | --- |
-| Agent, skill, workflow names | No breaking rename |
+| Agent names | No breaking rename |
+| Skill and workflow names | Renamed after `2026.8.31`; see the table above |
 | Memory schema | No breaking change |
 | CLI init/update/rollback | Existing merge-aware behavior retained |
 | Antigravity hook | New and enabled by default |

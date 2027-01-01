@@ -3,7 +3,7 @@ name: spec-driven-development
 description: "Write a structured spec before significant implementation—objective, commands, boundaries, testing, and success criteria. Use when starting a feature, project, or multi-file change without a written spec."
 allowed-tools: Read, Glob, Grep
 when_to_use: "Write a structured spec before significant implementation—objective, commands, boundaries, testing, and success criteria. Use when starting a feature, project, or multi-file change without a written spec."
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Spec-driven development
@@ -62,7 +62,7 @@ Update spec when scope or decisions change; link spec sections in PRs.
 
 ## Related
 
-- `brainstorming` — when spec inputs are missing
+- `brainstorm` — when spec inputs are missing
 - `planning-and-task-breakdown` — after spec is approved
 - `incremental-implementation` — during build
 

@@ -173,7 +173,7 @@ eval(user_input)
 
     def test_all_components_use_strict_semver(self):
         manifest = component_registry.build_manifest(TOOLKIT)
-        for group in ("agents", "skills", "workflows", "rules"):
+        for group in ("agents", "skills", "rules"):
             with self.subTest(group=group):
                 invalid = {
                     name: data["version"]
@@ -192,19 +192,40 @@ eval(user_input)
         expected = dependency_graph.render(TOOLKIT)
         self.assertEqual(expected, (TOOLKIT / "DEPENDENCY_GRAPH.md").read_text("utf-8"))
 
-    def test_workflow_dependencies_resolve(self):
+    def test_command_skill_dependencies_resolve(self):
         manifest = component_registry.build_manifest(TOOLKIT)
         agents = set(manifest["agents"])
         skills = set(manifest["skills"])
-        for name, workflow in manifest["workflows"].items():
-            with self.subTest(workflow=name):
-                self.assertLessEqual(set(workflow["requires"]["agents"]), agents)
-                self.assertLessEqual(set(workflow["requires"]["skills"]), skills)
-                self.assertTrue(workflow["artifactOutputs"])
+        commands = {name: data for name, data in manifest["skills"].items() if "command" in data}
+        self.assertEqual(
+            {
+                "brainstorm", "create", "debug", "deploy", "enhance", "orchestrate",
+                "plan-writing", "preview", "remember", "status", "test", "verify",
+            },
+            set(commands),
+        )
+        self.assertNotIn("plan", commands, "/plan is an Antigravity built-in and would hide the skill")
+        for name, command in commands.items():
+            with self.subTest(command=name):
+                self.assertEqual(f"/{name}", command["command"])
+                self.assertTrue(command["requires"]["agents"])
+                self.assertLessEqual(set(command["requires"]["agents"]), agents)
+                self.assertLessEqual(set(command["requires"]["skills"]), skills)
+                self.assertTrue(command["artifactOutputs"])
+
+    def test_command_skills_do_not_use_workflow_placeholders(self):
+        for path in (TOOLKIT / "skills").glob("*/SKILL.md"):
+            with self.subTest(skill=path.parent.name):
+                self.assertNotIn("$ARGUMENTS", path.read_text("utf-8"))
+
+    def test_deploy_skill_requires_explicit_approval(self):
+        deploy = (TOOLKIT / "skills/deploy/SKILL.md").read_text("utf-8")
+        self.assertIn("Loading this skill is never permission to deploy", deploy)
+        self.assertIn("explicit yes", deploy)
 
     def test_orchestration_guidance_is_antigravity_first_and_bounded(self):
         orchestrator = (TOOLKIT / "agent/orchestrator.md").read_text("utf-8")
-        coordinator = (TOOLKIT / "skills/coordinator-mode/SKILL.md").read_text("utf-8")
+        coordinator = (TOOLKIT / "skills/orchestrate/SKILL.md").read_text("utf-8")
         combined = orchestrator + "\n" + coordinator
 
         self.assertNotIn("Claude Code's native Agent Tool", combined)

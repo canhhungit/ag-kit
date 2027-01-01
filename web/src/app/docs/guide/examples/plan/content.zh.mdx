@@ -2,11 +2,11 @@ import { Callout, StepList, Step, Terminal, TerminalLine, TerminalBlock, ProTips
 
 # 项目规划
 
-使用 `/plan` 工作流，在写代码之前先制定详细的实现计划。
+使用 `/plan-writing` 工作流，在写代码之前先制定详细的实现计划。
 
 ## 概述
 
-`/plan` 命令会启动**仅规划模式**。
+`/plan-writing` 命令会启动**仅规划模式**。
 它使用 `project-planner` 智能体创建一份详细的计划文件，而不写任何代码。
 
 <Callout type="info">
@@ -20,7 +20,7 @@ import { Callout, StepList, Step, Terminal, TerminalLine, TerminalBlock, ProTips
     告诉 planner 你想构建什么。
 
     ```bash
-    /plan e-commerce site with cart and checkout
+    /plan-writing e-commerce site with cart and checkout
     ```
   </Step>
   <Step number={2} title="苏格拉底式提问">
@@ -34,7 +34,7 @@ import { Callout, StepList, Step, Terminal, TerminalLine, TerminalBlock, ProTips
 ## 示例会话
 
 <Terminal>
-  <TerminalLine type="user">/plan SaaS dashboard with analytics</TerminalLine>
+  <TerminalLine type="user">/plan-writing SaaS dashboard with analytics</TerminalLine>
 
   <TerminalBlock>
     <TerminalLine type="agent">**澄清性问题：**</TerminalLine>
@@ -67,5 +67,5 @@ import { Callout, StepList, Step, Terminal, TerminalLine, TerminalBlock, ProTips
 
 ## 后续步骤
 
-- 为你下一个重要功能运行 `/plan`
+- 为你下一个重要功能运行 `/plan-writing`
 - 规划之后，用[创建应用](/docs/guide/examples/create)来实现

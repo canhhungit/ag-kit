@@ -25,6 +25,7 @@ from component_registry import (
     build_lock,
     build_manifest,
     canonical_json,
+    is_command_skill,
     is_semver,
     normalize_list,
     version_satisfies,
@@ -44,14 +45,6 @@ class Finding:
 REQUIRED_FIELDS = {
     "agent": {"name", "description", "tools", "model", "skills", "version"},
     "skill": {"name", "description", "when_to_use", "allowed-tools", "version"},
-    "workflow": {
-        "name",
-        "description",
-        "version",
-        "requires_agents",
-        "requires_skills",
-        "artifact_outputs",
-    },
     "rule": {"name", "trigger", "version", "priority"},
 }
 
@@ -129,19 +122,16 @@ def validate_frontmatter(
     dict[str, dict[str, object]],
     dict[str, dict[str, object]],
     dict[str, dict[str, object]],
-    dict[str, dict[str, object]],
 ]:
     agents: dict[str, dict[str, object]] = {}
     skills: dict[str, dict[str, object]] = {}
-    workflows: dict[str, dict[str, object]] = {}
     rules: dict[str, dict[str, object]] = {}
     groups = (
         ("agent", sorted((root / "agent").glob("*.md"))),
         ("skill", sorted((root / "skills").glob("*/SKILL.md"))),
-        ("workflow", sorted((root / "workflows").glob("*.md"))),
         ("rule", sorted((root / "rules").glob("*.md"))),
     )
-    registries = {"agent": agents, "skill": skills, "workflow": workflows, "rule": rules}
+    registries = {"agent": agents, "skill": skills, "rule": rules}
     for kind, paths in groups:
         names_seen: set[str] = set()
         for path in paths:
@@ -164,14 +154,13 @@ def validate_frontmatter(
             if version is not None and not is_semver(str(version)):
                 add(findings, "error", "frontmatter.invalid_semver", rel, f"Invalid SemVer: {version!r}")
             registries[kind][expected] = data
-    return agents, skills, workflows, rules
+    return agents, skills, rules
 
 
 def validate_references(
     root: Path,
     agents: dict[str, dict[str, object]],
     skills: dict[str, dict[str, object]],
-    workflows: dict[str, dict[str, object]],
     findings: list[Finding],
 ) -> None:
     for agent_name, data in agents.items():
@@ -180,16 +169,27 @@ def validate_references(
             if skill not in skills:
                 add(findings, "error", "reference.unknown_skill", path, f"Agent references missing skill: {skill}")
 
-    for workflow_name, data in workflows.items():
-        path = Path("workflows") / f"{workflow_name}.md"
+    for skill_name, data in skills.items():
+        if not is_command_skill(data):
+            continue
+        path = Path("skills") / skill_name / "SKILL.md"
         for agent in normalize_list(data.get("requires_agents")):
             if agent not in agents:
-                add(findings, "error", "reference.unknown_agent", path, f"Workflow references missing agent: {agent}")
+                add(findings, "error", "reference.unknown_agent", path, f"Command skill references missing agent: {agent}")
         for skill in normalize_list(data.get("requires_skills")):
             if skill not in skills:
-                add(findings, "error", "reference.unknown_skill", path, f"Workflow references missing skill: {skill}")
+                add(findings, "error", "reference.unknown_skill", path, f"Command skill references missing skill: {skill}")
         if not normalize_list(data.get("artifact_outputs")):
-            add(findings, "warning", "workflow.no_outputs", path, "Workflow declares no artifact outputs")
+            add(findings, "warning", "command.no_outputs", path, "Command skill declares no artifact outputs")
+
+    for legacy in sorted((root / "workflows").glob("*.md")):
+        add(
+            findings,
+            "warning",
+            "workflow.deprecated",
+            legacy.relative_to(root),
+            f"Antigravity deprecated Markdown workflows; move this file to skills/{legacy.stem}/SKILL.md",
+        )
 
     script_pattern = re.compile(r'["\']((?:skills|scripts)/[^"\']+?\.py)["\']')
     for path in (root / "scripts").glob("*.py"):
@@ -324,7 +324,7 @@ def validate_python(root: Path, findings: list[Finding]) -> None:
             add(findings, "error", "python.syntax", path.relative_to(root), str(exc), int(getattr(exc, "lineno", 1) or 1))
 
 
-def validate_architecture_counts(root: Path, findings: list[Finding]) -> None:
+def validate_architecture_counts(root: Path, skills: dict[str, dict[str, object]], findings: list[Finding]) -> None:
     path = root / "ARCHITECTURE.md"
     if not path.is_file():
         add(findings, "error", "architecture.missing", Path("ARCHITECTURE.md"), "ARCHITECTURE.md is missing")
@@ -333,13 +333,13 @@ def validate_architecture_counts(root: Path, findings: list[Finding]) -> None:
     actual = {
         "agents": len(list((root / "agent").glob("*.md"))),
         "skills": len(list((root / "skills").glob("*/SKILL.md"))),
-        "workflows": len(list((root / "workflows").glob("*.md"))),
+        "commands": sum(is_command_skill(data) for data in skills.values()),
         "skill_scripts": len(list((root / "skills").glob("*/scripts/*.py"))),
     }
     patterns = {
         "agents": r"\*\*Total Agents\*\*\s*\|\s*(\d+)",
         "skills": r"\*\*Total Skills\*\*\s*\|\s*(\d+)",
-        "workflows": r"\*\*Total Workflows\*\*\s*\|\s*(\d+)",
+        "commands": r"\*\*Total Command Skills\*\*\s*\|\s*(\d+)",
         "skill_scripts": r"\*\*Total Skill Scripts\*\*\s*\|\s*(\d+)",
     }
     for key, pattern in patterns.items():
@@ -354,14 +354,14 @@ def validate(root: Path) -> list[Finding]:
     findings: list[Finding] = []
     validate_json(root, findings)
     validate_kit_version(root, findings)
-    agents, skills, workflows, _rules = validate_frontmatter(root, findings)
-    validate_references(root, agents, skills, workflows, findings)
+    agents, skills, _rules = validate_frontmatter(root, findings)
+    validate_references(root, agents, skills, findings)
     validate_manifest(root, findings)
     validate_generated_docs(root, findings)
     validate_markdown_links(root, findings)
     validate_memory(root, findings)
     validate_python(root, findings)
-    validate_architecture_counts(root, findings)
+    validate_architecture_counts(root, skills, findings)
     return findings
 
 

@@ -3,7 +3,7 @@ name: skillify
 description: Auto-create new skills from repetitive workflows. When you notice yourself doing the same multi-step process repeatedly, extract it into a reusable SKILL.md that any agent can use.
 when_to_use: "When the user says 'make this a skill', 'create a skill for this', 'I keep doing this same thing', or when a repetitive multi-step pattern is observed. NOT for one-off tasks."
 allowed-tools: Read, Write, Glob, Grep
-version: 1.0.0
+version: 1.0.1
 effort: low
 ---
 
@@ -91,7 +91,7 @@ effort: [low | medium | high]
 
 | Pattern | Skill Name | Example |
 |---|---|---|
-| Action-based | `[verb]-[noun]` | `verify-changes`, `batch-operations` |
+| Action-based | `[verb]` or `[verb]-[noun]` | `verify`, `batch-operations` |
 | Domain-based | `[domain]-[aspect]` | `database-design`, `api-patterns` |
 | Tool-based | `[tool]-patterns` | `tailwind-patterns`, `prisma-expert` |
 

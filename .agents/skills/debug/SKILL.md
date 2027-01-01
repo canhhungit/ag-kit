@@ -1,17 +1,31 @@
 ---
-name: systematic-debugging
-description: 4-phase systematic debugging methodology with root cause analysis and evidence-based verification. Use when debugging complex issues.
-when_to_use: "When debugging complex issues, performing root cause analysis, or using evidence-based problem solving. Use with /debug workflow."
-allowed-tools: Read, Glob, Grep
-version: 1.0.0
+name: debug
+description: "Find and fix root causes with a 4-phase, evidence-based process: reproduce, isolate, understand, fix and verify."
+when_to_use: "When investigating a bug, error, or unexpected behavior, performing root cause analysis, or when /debug is invoked."
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash
+version: 2.0.0
+requires_agents: debugger
+requires_skills: verify
+artifact_outputs: root-cause, fix-summary, verification-report
 ---
 
-# Systematic Debugging
+# Debug — Systematic Root-Cause Analysis
 
 > Source: obra/superpowers
 
 ## Overview
 This skill provides a structured approach to debugging that prevents random guessing and ensures problems are properly understood before solving.
+
+## Running /debug
+
+Treat any text typed after `/debug` as the symptom.
+
+1. Collect the error message, reproduction steps, expected vs actual behavior, and recent changes. Ask for what is missing instead of assuming.
+2. List likely causes, most likely first, and test them one at a time.
+3. Work through the four phases below, then explain why the bug happened, not only what changed.
+4. Add a regression test or other prevention, and prove the fix with the `verify` skill.
+
+Report with the layout in `references/debug-report.md`.
 
 ## 4-Phase Debugging Process
 

@@ -55,12 +55,12 @@
         "category": "Database"
     },
     {
-        "name": "deployment-procedures",
+        "name": "deploy",
         "description": "CI/CD, deploy workflows",
         "category": "Cloud & Infrastructure"
     },
     {
-        "name": "testing-patterns",
+        "name": "test",
         "description": "Jest, Vitest, strategies",
         "category": "Testing & Quality"
     },
@@ -95,7 +95,7 @@
         "category": "Security"
     },
     {
-        "name": "app-builder",
+        "name": "create",
         "description": "Full-stack app scaffolding",
         "category": "Architecture & Planning"
     },
@@ -110,7 +110,7 @@
         "category": "Architecture & Planning"
     },
     {
-        "name": "brainstorming",
+        "name": "brainstorm",
         "description": "Socratic questioning",
         "category": "Architecture & Planning"
     },
@@ -145,12 +145,12 @@
         "category": "Shell/CLI"
     },
     {
-        "name": "coordinator-mode",
+        "name": "orchestrate",
         "description": "Multi-agent orchestration with parallel workers & synthesis",
         "category": "Orchestration & Memory"
     },
     {
-        "name": "memory-system",
+        "name": "remember",
         "description": "Persistent cross-session memory with MEMORY.md index",
         "category": "Orchestration & Memory"
     },
@@ -160,7 +160,22 @@
         "category": "Orchestration & Memory"
     },
     {
-        "name": "verify-changes",
+        "name": "enhance",
+        "description": "Update features in an existing application",
+        "category": "Orchestration & Memory"
+    },
+    {
+        "name": "preview",
+        "description": "Local development server control",
+        "category": "Orchestration & Memory"
+    },
+    {
+        "name": "status",
+        "description": "Project, agent, and preview status board",
+        "category": "Orchestration & Memory"
+    },
+    {
+        "name": "verify",
         "description": "Prove code works by running it, not just inspecting",
         "category": "Orchestration & Memory"
     },
@@ -205,7 +220,7 @@
         "category": "Other"
     },
     {
-        "name": "systematic-debugging",
+        "name": "debug",
         "description": "Troubleshooting",
         "category": "Other"
     },

@@ -9,8 +9,7 @@
 AG Kit is a modular Antigravity workspace system consisting of:
 
 - **20 Specialist Agents** — role-based AI personas and orchestration roles;
-- **107 Skills** — domain knowledge modules with progressive conditional loading;
-- **13 Workflows** — slash-command procedures;
+- **110 Skills** — domain knowledge modules with progressive conditional loading, including **12 command skills** invoked as slash commands;
 - **7 Rules** — workspace routing, coding, security, design, and quick-reference constraints;
 - **Antigravity runtime layer** — contract, native hook, MCP helper, plugin builder, Doctor, schemas, and tests.
 
@@ -21,7 +20,7 @@ AG Kit is a modular Antigravity workspace system consisting of:
 AG Kit uses dual-track versioning:
 
 - Toolkit releases use **CalVer** in `VERSION` (`YYYY.M.D`).
-- Agents, skills, workflows, and rules use strict **SemVer** in frontmatter.
+- Agents, skills, and rules use strict **SemVer** in frontmatter.
 - `manifest.json` records component paths, versions, tools, dependencies, and the Antigravity runtime contract.
 - `manifest.lock.json` records deterministic SHA-256 hashes for managed components and runtime tooling.
 - `DEPENDENCY_GRAPH.md` is generated from the registry and must not be edited manually.
@@ -50,10 +49,9 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── mcp_config.json           # Workspace MCP example/source
 ├── manifest.json             # Generated component registry
 ├── manifest.lock.json        # Generated integrity lock
-├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
+├── DEPENDENCY_GRAPH.md       # Generated command → agent → skill graph
 ├── agent/                    # 20 specialist role definitions
-├── skills/                   # 107 progressive skills
-├── workflows/                # 13 slash-command procedures
+├── skills/                   # 110 progressive skills (12 are slash commands)
 ├── rules/                    # 7 workspace constraints
 ├── memory/                   # Persistent project context
 ├── hooks/                    # Antigravity Doctor, policy, MCP, plugin, schemas, tests
@@ -69,9 +67,9 @@ Any managed change without registry regeneration fails validation and CI. Google
 ```text
 .antigravity.json contract
         ↓
-workspace discovery ── rules + skills + workflows + agent roles
+workspace discovery ── rules + skills + agent roles
         ↓
-routing/orchestration ── direct role | /coordinate | /orchestrate
+routing/orchestration ── direct role | /orchestrate
         ↓
 Antigravity permissions + .agents/hooks.json PreToolUse gate
         ↓
@@ -82,10 +80,10 @@ optional plugin packaging and production release gates
 
 | Phase | Managed files | Production guarantee |
 | --- | --- | --- |
-| Discovery | `rules/`, `skills/`, `workflows/` | Frontmatter and required paths validated |
+| Discovery | `rules/`, `skills/` | Frontmatter and required paths validated |
 | MCP | `mcp_config.json`, `hooks/sync-mcp.mjs` | No implicit home-directory write; placeholder and conflict protection |
 | Hooks | `hooks.json`, `hooks/validate-tool-call.mjs` | Narrow destructive-command gate; native permissions retained |
-| Orchestration | workflows, agents, routing skills | Antigravity `/agents` and `/tasks` remain runtime state |
+| Orchestration | command skills, agents, routing skills | Antigravity `/agents` and `/tasks` remain runtime state |
 | Plugin | `hooks/build-plugin.mjs`, `hooks/plugin/` | Reviewable local bundle with SHA-256 inventory |
 | Validation | Doctor, tests, CI, production checklist | Automated checks plus mandatory hands-on smoke test |
 
@@ -99,30 +97,30 @@ Specialist AI personas for different domains.
 
 | Agent                    | Focus                      | Skills Used                                              |
 | ------------------------ | -------------------------- | -------------------------------------------------------- |
-| `orchestrator`           | Multi-agent coordination   | coordinator-mode, memory-system, context-handoff, verify-changes |
-| `project-planner`        | Discovery, task planning   | brainstorming, plan-writing, architecture                |
+| `orchestrator`           | Multi-agent coordination   | orchestrate, remember, context-handoff, verify |
+| `project-planner`        | Discovery, task planning   | brainstorm, plan-writing, architecture                |
 | `frontend-specialist`    | Web UI/UX                  | frontend-design, nextjs-react-expert, tailwind-patterns |
 | `backend-specialist`     | API, business logic        | api-patterns, nodejs-best-practices, database-design     |
 | `database-architect`     | Schema, SQL                | database-design                                          |
 | `mobile-developer`       | iOS, Android, RN           | mobile-design                                            |
 | `game-developer`         | Game logic, mechanics      | game-development                                         |
-| `devops-engineer`        | CI/CD, Docker              | deployment-procedures                 |
+| `devops-engineer`        | CI/CD, Docker              | deploy                 |
 | `security-auditor`       | Security compliance        | vulnerability-scanner, red-team-tactics                  |
 | `penetration-tester`     | Offensive security         | red-team-tactics                                         |
-| `test-engineer`          | Testing strategies         | testing-patterns, tdd-workflow, webapp-testing           |
-| `debugger`               | Root cause analysis        | systematic-debugging                                     |
+| `test-engineer`          | Testing strategies         | test, tdd-workflow, webapp-testing           |
+| `debugger`               | Root cause analysis        | debug                                     |
 | `performance-optimizer`  | Speed, Web Vitals          | performance-profiling                                    |
 | `seo-specialist`         | Ranking, visibility        | seo-fundamentals, geo-fundamentals                       |
 | `documentation-writer`   | Manuals, docs              | documentation-templates                                  |
-| `product-manager`        | Requirements, user stories | plan-writing, brainstorming                              |
-| `product-owner`          | Strategy, backlog, MVP     | plan-writing, brainstorming                              |
-| `qa-automation-engineer` | E2E testing, CI pipelines  | webapp-testing, testing-patterns                         |
+| `product-manager`        | Requirements, user stories | plan-writing, brainstorm                              |
+| `product-owner`          | Strategy, backlog, MVP     | plan-writing, brainstorm                              |
+| `qa-automation-engineer` | E2E testing, CI pipelines  | webapp-testing, test                         |
 | `code-archaeologist`     | Legacy code, refactoring   | clean-code, code-review-checklist                        |
 | `explorer-agent`         | Codebase analysis          | -                                                        |
 
 ---
 
-## 🧩 Skills (107)
+## 🧩 Skills (110)
 
 Modular knowledge domains that agents can load on-demand based on task context. Each skill has a `when_to_use` frontmatter field for conditional/intelligent loading.
 
@@ -179,7 +177,7 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 
 | Skill                   | Description               |
 | ----------------------- | ------------------------- |
-| `deployment-procedures` | CI/CD, deploy workflows   |
+| `deploy` | CI/CD, deploy workflows   |
 | `observability-engineer` | Logs, tracing, metrics, probes |
 | `git-workflow`          | Conventional commits, PR hygiene |
 | `dependency-manager`    | Lockfiles, CVE audit, overrides |
@@ -200,7 +198,7 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 
 | Skill                   | Description              |
 | ----------------------- | ------------------------ |
-| `testing-patterns`      | Jest, Vitest, strategies |
+| `test`      | Jest, Vitest, strategies |
 | `webapp-testing`        | E2E, Playwright          |
 | `tdd-workflow`          | Test-driven development  |
 | `code-review-checklist` | Code review standards    |
@@ -226,7 +224,7 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 
 | Skill           | Description                |
 | --------------- | -------------------------- |
-| `app-builder`   | Full-stack app scaffolding |
+| `create`   | Full-stack app scaffolding |
 | `architecture`  | System design patterns     |
 | `reverse-engineer-anything` | Authorized reverse engineering & clean-room specs |
 | `microservices-patterns` | Service boundaries, resilience  |
@@ -236,7 +234,7 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `rag-implementation`    | RAG pipelines, chunking, retrieval |
 | `prompt-engineering-patterns` | Prompt design, evals, few-shot |
 | `plan-writing`  | Task planning, breakdown   |
-| `brainstorming` | Socratic questioning       |
+| `brainstorm` | Socratic questioning       |
 | `spec-driven-development` | Lock spec before implementation |
 
 ### Mobile
@@ -271,10 +269,13 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 
 | Skill                     | Description                                                 |
 | ------------------------- | ----------------------------------------------------------- |
-| `coordinator-mode`        | Multi-agent orchestration with parallel workers & synthesis  |
-| `memory-system`           | Persistent cross-session memory with MEMORY.md index        |
+| `orchestrate`        | Multi-agent orchestration with parallel workers & synthesis  |
+| `remember`           | Persistent cross-session memory with MEMORY.md index        |
 | `context-handoff`         | Session checkpoint across compaction & session switches     |
-| `verify-changes`          | Prove code works by running it, not just inspecting         |
+| `verify`          | Prove code works by running it, not just inspecting         |
+| `enhance`                 | Update features in an existing application                  |
+| `preview`                 | Local development server control                            |
+| `status`                  | Project, agent, and preview status board                    |
 | `batch-operations`        | Multi-file pattern-based modifications                      |
 | `skillify`                | Auto-create skills from repetitive workflows                |
 | `find-skills`             | Discover & evaluate skills via skills.sh / npx skills       |
@@ -289,30 +290,29 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `documentation-templates` | Doc formats               |
 | `i18n-localization`       | Internationalization      |
 | `performance-profiling`   | Web Vitals, optimization  |
-| `systematic-debugging`    | Troubleshooting           |
+| `debug`    | Troubleshooting           |
 | `intelligent-routing`     | Request → agent routing   |
 
 ---
 
-## 🔄 Workflows (13)
+## 🔄 Command Skills (12)
 
-Slash command procedures. Invoke with `/command`.
+Skills invoked with `/name`. Each one declares `requires_agents`, `requires_skills`, and `artifact_outputs`. They replace the Markdown workflows that Antigravity deprecated.
 
 | Command          | Description                                    |
 | ---------------- | ---------------------------------------------- |
 | `/brainstorm`    | Socratic discovery                             |
-| `/coordinate`    | **NEW** Advanced multi-agent coordination      |
-| `/create`        | Create new features                            |
+| `/create`        | Create a new application                       |
 | `/debug`         | Debug issues                                   |
 | `/deploy`        | Deploy application                             |
 | `/enhance`       | Improve existing code                          |
 | `/orchestrate`   | Multi-agent coordination                       |
-| `/plan`          | Task breakdown                                 |
+| `/plan-writing`  | Task breakdown                                 |
 | `/preview`       | Preview changes                                |
-| `/remember`      | **NEW** Save to persistent memory              |
+| `/remember`      | Save to persistent memory                      |
 | `/status`        | Check project status                           |
 | `/test`          | Run tests                                      |
-| `/verify`        | **NEW** Prove code works by running it         |
+| `/verify`        | Prove code works by running it                 |
 
 ---
 
@@ -349,7 +349,7 @@ allowed-tools: Read, Grep, Glob
 
 | Skill               | Files | Coverage                            |
 | ------------------- | ----- | ----------------------------------- |
-| `app-builder`       | 20    | Full-stack scaffolding              |
+| `create`       | 20    | Full-stack scaffolding              |
 
 ---
 
@@ -365,7 +365,7 @@ AG Kit includes **7 user-facing top-level utilities**, **2 internal registry/run
 | `scripts/verify_all.py` | Complete verification suite | Before release or deployment |
 | `scripts/validate_kit.py` | Self-check versions, registry, memory, links, and references | After editing `.agents/` |
 | `scripts/generate_manifest.py` | Generate/check component registry and lock | After changing managed metadata or runtime files |
-| `scripts/dependency_graph.py` | Generate/check workflow-agent-skill graph | After changing dependencies |
+| `scripts/dependency_graph.py` | Generate/check command-agent-skill graph | After changing dependencies |
 | `scripts/session_manager.py` | Summarize project/session context | At session start or status checks |
 | `scripts/auto_preview.py` | Start, stop, and inspect local preview servers | UI development |
 | `scripts/validation_runner.py` | Shared process runner used by checklist/verify | Internal module |
@@ -421,8 +421,8 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | Metric              | Value                             |
 | ------------------- | --------------------------------- |
 | **Total Agents**    | 20 (1 major upgrade in 2026.5.13) |
-| **Total Skills**    | 107                                |
-| **Total Workflows** | 13 (+2 new in 2026.5.13)          |
+| **Total Skills**    | 110                                |
+| **Total Command Skills** | 12                            |
 | **Toolkit Utilities** | 7 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |
 | **Total Skill Scripts** | 28                              |
@@ -440,6 +440,6 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | Mobile   | `mobile-developer`    | mobile-design                         |
 | Database | `database-architect`  | database-design                       |
 | Security | `security-auditor`    | vulnerability-scanner                 |
-| Testing  | `test-engineer`       | testing-patterns, webapp-testing      |
-| Debug    | `debugger`            | systematic-debugging                  |
-| Plan     | `project-planner`     | brainstorming, plan-writing           |
+| Testing  | `test-engineer`       | test, webapp-testing      |
+| Debug    | `debugger`            | debug                  |
+| Plan     | `project-planner`     | brainstorm, plan-writing           |

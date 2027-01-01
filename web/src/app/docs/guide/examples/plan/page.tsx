@@ -8,7 +8,7 @@ import Ja from "./content.ja.mdx";
 export const metadata: Metadata = {
     title: "Example: Project Planning | AG Kit",
     description:
-        "Learn how to use the /plan workflow to create detailed project plans before implementation.",
+        "Learn how to use the /plan-writing workflow to create detailed project plans before implementation.",
 };
 
 export default function Page() {

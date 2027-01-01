@@ -1,6 +1,5 @@
 "use client";
 
-import { Lightbulb } from "lucide-react";
 import Link from "next/link";
 import workflowsData from "@/services/workflows.json";
 import { useI18n } from "@/i18n/provider";
@@ -61,13 +60,6 @@ export default function WorkflowsPage() {
 /debug why login fails`}</code>
                     </pre>
                 </div>
-
-                <div className="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-4">
-                    <p className="text-sm text-blue-900 dark:text-blue-100 mb-0">
-                        <Lightbulb className="w-4 h-4 inline" />
-                        <strong className="font-semibold">{t.workflowsPage.tipStrong}</strong>{t.workflowsPage.tipTextA}<code className="px-1 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 font-mono text-xs">{'// turbo'}</code>{t.workflowsPage.tipTextB}
-                    </p>
-                </div>
             </section>
 
             {/* Available Workflows */}
@@ -112,16 +104,17 @@ export default function WorkflowsPage() {
                     {t.workflowsPage.customTitle}
                 </h2>
                 <p className="text-base text-muted-foreground mb-6">
-                    {t.workflowsPage.customPa}<code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">.agents/workflows/</code>{t.workflowsPage.customPb}
+                    {t.workflowsPage.customPa}<code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">.agents/skills/</code>{t.workflowsPage.customPb}
                 </p>
 
                 <div className="relative group mb-6">
                     <pre className="p-4 rounded-lg bg-code overflow-x-auto border border-code-border font-mono text-sm">
                         <code className="text-code-foreground">{`---
-description: Deploy application to staging
+name: deploy-staging
+description: Deploy the application to staging. Use when asked to deploy to staging.
 ---
 
-# Deployment Workflow
+# Deploy to Staging
 
 1. Run tests
 2. Build production bundle
@@ -131,7 +124,7 @@ description: Deploy application to staging
                 </div>
 
                 <p className="text-base text-muted-foreground">
-                    {t.workflowsPage.customNoteA}<code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">.agents/workflows/deploy-staging.md</code>{t.workflowsPage.customNoteB}<code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">/deploy-staging</code>{t.workflowsPage.customNoteC}
+                    {t.workflowsPage.customNoteA}<code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">.agents/skills/deploy-staging/SKILL.md</code>{t.workflowsPage.customNoteB}<code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">/deploy-staging</code>{t.workflowsPage.customNoteC}
                 </p>
             </section>
 

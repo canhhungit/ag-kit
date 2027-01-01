@@ -1,14 +1,28 @@
 ---
-name: brainstorming
-description: Socratic questioning protocol + user communication. MANDATORY for complex requests, new features, or unclear requirements. Includes progress reporting and error handling.
-when_to_use: "When exploring options before implementation, clarifying requirements, or when the user needs creative problem-solving. Use with /brainstorm workflow."
+name: brainstorm
+description: "Structured exploration before implementation: Socratic questions, at least three compared options, and clear progress and error communication."
+when_to_use: "When exploring options, clarifying unclear or complex requirements, starting a new feature, or when /brainstorm is invoked. NOT for writing code."
 allowed-tools: Read, Glob, Grep
-version: 1.0.0
+version: 2.0.0
+requires_agents: project-planner
+requires_skills: remember
+artifact_outputs: discovery-notes, decision-summary
 ---
 
-# Brainstorming & Communication Protocol
+# Brainstorm — Structured Exploration & Communication
 
 > **MANDATORY:** Use for complex/vague requests, new features, updates.
+
+## Comparing options
+
+Treat any text typed after `/brainstorm` as the topic. Explore ideas only; write no code.
+
+1. **Understand** the problem, the users, and the constraints (apply the Socratic Gate below).
+2. **Generate at least 3 approaches**, including a less conventional one, each with pros, cons, and effort.
+3. **Compare honestly** and recommend one with reasoning. Do not hide complexity.
+4. **Let the user decide** the direction before any implementation.
+
+Use the layout in `references/option-report.md`. Add a diagram when it clarifies architecture.
 
 ---
 

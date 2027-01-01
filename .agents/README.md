@@ -6,7 +6,7 @@ AG Kit is a modular `.agents/` toolkit for Google Antigravity. It routes softwar
 
 Antigravity is the primary production runtime. The machine-readable contract is `.agents/antigravity.json` and covers six phases:
 
-1. rules, skills, and workflow discovery;
+1. rules and skill discovery;
 2. MCP configuration and explicit synchronization;
 3. native lifecycle hooks and command safety;
 4. agent/subagent orchestration;
@@ -29,11 +29,11 @@ Open the repository as a trusted Antigravity workspace. The runtime should disco
 
 - `rules/*.md` as workspace constraints;
 - `skills/*/SKILL.md` as progressively loaded domain context;
-- `workflows/*.md` as slash commands;
+- command skills such as `/debug` and `/deploy` as slash commands;
 - `agent/*.md` as specialist role definitions;
 - `memory/` as durable project context.
 
-Use `/coordinate` for separable parallel research/review work and `/orchestrate` for plan approval followed by specialist implementation. Antigravity `/agents` and `/tasks` remain the runtime source of truth.
+Use `/orchestrate` for separable parallel research/review work, or for plan approval followed by specialist implementation. Antigravity `/agents` and `/tasks` remain the runtime source of truth.
 
 ## Native safety hook
 
@@ -72,7 +72,7 @@ Review `dist/antigravity-plugin/` and its `PLUGIN_CONTENTS.json` inventory befor
 - **Agents** define role, boundaries, tools, and skill dependencies.
 - **Skills** contain selectively loaded domain knowledge and optional executable scripts.
 - **Rules** define workspace-wide precedence, safety, and routing behavior.
-- **Workflows** provide reusable slash-command procedures.
+- **Command skills** are skills that also run as slash commands and declare the agents they need.
 - **Memory** stores durable project conventions, preferences, decisions, and feedback.
 - **Hooks** supplement runtime permissions with narrow policy checks.
 - **Runtime scripts** turn guidance into repeatable evidence.
@@ -92,7 +92,7 @@ Run full project verification when a preview URL exists:
 python .agents/scripts/verify_all.py . --url http://localhost:3000
 ```
 
-Verify AG Kit itself after editing agents, skills, rules, workflows, memory, runtime tooling, schemas, scripts, or links:
+Verify AG Kit itself after editing agents, skills, rules, memory, runtime tooling, schemas, scripts, or links:
 
 ```bash
 npm run generate:agents

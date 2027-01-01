@@ -2,11 +2,11 @@ import { Callout, StepList, Step, Terminal, TerminalLine, TerminalBlock, ProTips
 
 # Project Planning
 
-Create detailed implementation plans before writing code with the `/plan` workflow.
+Create detailed implementation plans before writing code with the `/plan-writing` workflow.
 
 ## Overview
 
-The `/plan` command activates **planning-only mode**.
+The `/plan-writing` command activates **planning-only mode**.
 It uses the `project-planner` agent to create a detailed plan file without writing any code.
 
 <Callout type="info">
@@ -20,7 +20,7 @@ It uses the `project-planner` agent to create a detailed plan file without writi
     Tell the planner what you want to build.
 
     ```bash
-    /plan e-commerce site with cart and checkout
+    /plan-writing e-commerce site with cart and checkout
     ```
   </Step>
   <Step number={2} title="Socratic Questions">
@@ -34,7 +34,7 @@ It uses the `project-planner` agent to create a detailed plan file without writi
 ## Example Session
 
 <Terminal>
-  <TerminalLine type="user">/plan SaaS dashboard with analytics</TerminalLine>
+  <TerminalLine type="user">/plan-writing SaaS dashboard with analytics</TerminalLine>
 
   <TerminalBlock>
     <TerminalLine type="agent">**Clarifying Questions:**</TerminalLine>
@@ -67,5 +67,5 @@ It uses the `project-planner` agent to create a detailed plan file without writi
 
 ## Next Steps
 
-- Run `/plan` for your next major feature
+- Run `/plan-writing` for your next major feature
 - After planning, use [Create Application](/docs/guide/examples/create) to implement

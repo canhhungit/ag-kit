@@ -3,7 +3,7 @@ name: architecture
 description: Architectural decision-making framework. Requirements analysis, trade-off evaluation, ADR documentation. Use when making architecture decisions or analyzing system design.
 when_to_use: "When making architectural decisions, evaluating trade-offs, writing ADRs, or analyzing system design. NOT for direct code implementation."
 allowed-tools: Read, Write, Edit, Glob, Grep
-version: 1.1.0
+version: 1.1.1
 ---
 
 # Architecture Decision Framework
@@ -31,7 +31,7 @@ version: 1.1.0
 |-------|---------|
 | `@[skills/database-design]` | Database schema design |
 | `@[skills/api-patterns]` | API design patterns |
-| `@[skills/deployment-procedures]` | Deployment architecture |
+| `@[skills/deploy]` | Deployment architecture |
 
 ---
 

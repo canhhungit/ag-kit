@@ -1,14 +1,32 @@
 ---
-name: app-builder
-description: Main application building orchestrator. Creates full-stack applications from natural language requests. Determines project type, selects tech stack, coordinates agents.
-when_to_use: "When creating a new full-stack application from scratch, selecting tech stack, or scaffolding project structure. Use with /create workflow."
+name: create
+description: "Build a new application from a natural language request: detect project type, choose the stack, plan, scaffold, and coordinate specialist agents."
+when_to_use: "When creating a new application from scratch, selecting a tech stack, scaffolding a project, or when /create is invoked. NOT for changing an existing app; use enhance."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Agent
-version: 1.1.0
+version: 2.0.0
+requires_agents: orchestrator, project-planner
+requires_skills: design-spec, verify, brainstorm, preview
+artifact_outputs: implementation-plan, changed-files, verification-report
 ---
 
-# App Builder - Application Building Orchestrator
+# Create — New Application Builder
 
 > Analyzes user's requests, determines tech stack, plans structure, and coordinates agents.
+
+## Running /create
+
+Treat any text typed after `/create` as the application request.
+
+1. **Analyze.** If the type of application, basic features, or users are unclear, ask with the `brainstorm` skill. Use sensible defaults for the rest.
+2. **Plan.** Use `project-planner` to pick the stack, structure, and tasks, and write `{task-slug}.md` in the project root.
+3. **Get approval.** Do not scaffold or install anything until the user approves the plan.
+4. **Design source of truth (UI projects only).** Create `DESIGN.md` with the `design-spec` skill before building UI. Skip for headless, CLI, or API-only projects.
+5. **Build** with the matching specialists: schema, then API, then UI against the `DESIGN.md` tokens.
+6. **Verify** with the `verify` skill, then start the `preview` skill and give the user the URL.
+
+To change an existing application, use `/enhance` instead.
+
+---
 
 ## 🎯 Selective Reading Rule
 
@@ -64,7 +82,7 @@ Quick-start scaffolding for new projects. **Read the matching template only!**
 ```
 User: "Make an Instagram clone with photo sharing and likes"
 
-App Builder Process:
+Create process:
 1. Project type: Social Media App
 2. Tech stack: Next.js + Prisma + Cloudinary + Clerk
 3. Create plan:

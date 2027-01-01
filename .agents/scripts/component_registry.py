@@ -104,6 +104,11 @@ def _runtime_manifest(root: Path) -> dict[str, Any]:
     }
 
 
+def is_command_skill(data: dict[str, Any]) -> bool:
+    """Command skills replace slash-command workflows and declare the agents they need."""
+    return "requires_agents" in data
+
+
 def build_manifest(root: Path) -> dict[str, Any]:
     root = root.resolve()
     kit_version = (root / "VERSION").read_text("utf-8").strip()
@@ -119,6 +124,13 @@ def build_manifest(root: Path) -> dict[str, Any]:
             "allowedTools": normalize_list(data.get("allowed-tools")),
             "scripts": sorted(_relative(root, item) for item in path.parent.glob("scripts/*.py")),
         }
+        if is_command_skill(data):
+            skills[name]["command"] = f"/{name}"
+            skills[name]["requires"] = {
+                "agents": normalize_list(data.get("requires_agents")),
+                "skills": normalize_list(data.get("requires_skills")),
+            }
+            skills[name]["artifactOutputs"] = normalize_list(data.get("artifact_outputs"))
 
     agents: dict[str, dict[str, Any]] = {}
     for path in sorted((root / "agent").glob("*.md")):
@@ -135,19 +147,6 @@ def build_manifest(root: Path) -> dict[str, Any]:
             "requires": {"skills": dependencies},
         }
 
-    workflows: dict[str, dict[str, Any]] = {}
-    for path in sorted((root / "workflows").glob("*.md")):
-        data = load_frontmatter(path)
-        workflows[path.stem] = {
-            "path": _relative(root, path),
-            "version": str(data.get("version", "")),
-            "requires": {
-                "agents": normalize_list(data.get("requires_agents")),
-                "skills": normalize_list(data.get("requires_skills")),
-            },
-            "artifactOutputs": normalize_list(data.get("artifact_outputs")),
-        }
-
     rules: dict[str, dict[str, Any]] = {}
     for path in sorted((root / "rules").glob("*.md")):
         data = load_frontmatter(path)
@@ -160,14 +159,13 @@ def build_manifest(root: Path) -> dict[str, Any]:
 
     return {
         "$schema": "schemas/manifest.schema.json",
-        "schemaVersion": "1.0.0",
+        "schemaVersion": "2.0.0",
         "kitVersion": kit_version,
         "contracts": {
             "antigravityRuntime": "1.0.0",
             "componentApi": "1.0.0",
             "memorySchema": "1.0.0",
             "rulesApi": "1.0.0",
-            "workflowApi": "1.0.0",
         },
         "support": {
             "primary": "Google Antigravity",
@@ -178,7 +176,6 @@ def build_manifest(root: Path) -> dict[str, Any]:
         "runtimes": {"antigravity": _runtime_manifest(root)},
         "agents": agents,
         "skills": skills,
-        "workflows": workflows,
         "rules": rules,
     }
 
@@ -203,7 +200,7 @@ def component_files(root: Path) -> list[Path]:
         path = root / name
         if path.is_file():
             files.append(path)
-    for directory in ("agent", "skills", "workflows", "rules", "memory", "hooks", "schemas", "scripts"):
+    for directory in ("agent", "skills", "rules", "memory", "hooks", "schemas", "scripts"):
         base = root / directory
         if not base.is_dir():
             continue

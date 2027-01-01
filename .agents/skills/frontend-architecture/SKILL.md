@@ -3,13 +3,13 @@ name: frontend-architecture
 description: "Frontend code organization: UI/logic/data/type separation, state tiers, API services, schema validation for React/Next and Vue."
 when_to_use: "When structuring frontend folders, state management tiers, or API service boundaries (structural rules, not visual design)."
 allowed-tools: Read, Write, Edit, Glob, Grep
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Frontend Architecture
 
 > How to organize frontend code so it scales. Separation of concerns over file-type folders.
-> Applies to React/Next and Vue. For directory layout, follow [app-builder](../app-builder/scaffolding.md). For visual design, see [frontend-design](../frontend-design/SKILL.md). For React/Next performance, see [nextjs-react-expert](../nextjs-react-expert/SKILL.md).
+> Applies to React/Next and Vue. For directory layout, follow [create](../create/scaffolding.md). For visual design, see [frontend-design](../frontend-design/SKILL.md). For React/Next performance, see [nextjs-react-expert](../nextjs-react-expert/SKILL.md).
 
 ---
 

@@ -9,7 +9,6 @@
     "contracts",
     "agents",
     "skills",
-    "workflows",
     "rules"
   ],
   "properties": {
@@ -40,12 +39,6 @@
       }
     },
     "skills": {
-      "type": "object",
-      "additionalProperties": {
-        "$ref": "#/$defs/component"
-      }
-    },
-    "workflows": {
       "type": "object",
       "additionalProperties": {
         "$ref": "#/$defs/component"

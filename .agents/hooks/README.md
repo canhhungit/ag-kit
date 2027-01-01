@@ -6,10 +6,10 @@ AG Kit now treats Google Antigravity as its primary runtime. The integration is 
 
 | Phase | Native surface | AG Kit implementation |
 | --- | --- | --- |
-| 1. Discovery | `.agents/rules/`, `.agents/skills/`, `.agents/workflows/` | Doctor validates discovery paths and required frontmatter |
+| 1. Discovery | `.agents/rules/`, `.agents/skills/` | Doctor validates discovery paths and required frontmatter |
 | 2. MCP | `.agents/mcp_config.json` | Workspace validation plus explicit, backup-aware sync helper |
 | 3. Hooks | `.agents/hooks.json` | `PreToolUse` gate for clearly destructive `run_command` calls |
-| 4. Orchestration | workflows, specialist definitions, Antigravity subagents | Validates `/coordinate`, `/orchestrate`, core roles, and routing skills |
+| 4. Orchestration | command skills, specialist definitions, Antigravity subagents | Validates `/orchestrate`, core roles, and routing skills |
 | 5. Plugin | Antigravity CLI plugin import | Deterministic local plugin bundle builder |
 | 6. Validation | CI and smoke tests | Doctor, hook regression tests, MCP tests, and plugin build tests |
 
@@ -65,12 +65,11 @@ The helper never overwrites an existing server with the same name unless `--forc
 
 ## Orchestration
 
-AG Kit uses the existing Antigravity-native workflows:
+AG Kit uses Antigravity-native skills:
 
-- `/coordinate` for parallel read/research and synthesis;
-- `/orchestrate` for plan approval followed by specialist implementation;
+- `/orchestrate` for parallel read/research and synthesis, or plan approval followed by specialist implementation;
 - `.agents/agent/*.md` as role definitions;
-- `coordinator-mode`, `intelligent-routing`, and `verify-changes` as orchestration skills.
+- `orchestrate`, `intelligent-routing`, and `verify` as orchestration skills.
 
 Antigravity's `/agents` and `/tasks` views remain the runtime source of truth for active work. AG Kit does not create a second scheduler.
 
@@ -86,7 +85,7 @@ The generated `dist/antigravity-plugin/` contains:
 
 - a `gemini-extension.json` compatible manifest used by Antigravity CLI's plugin importer;
 - packaged skills and specialist definitions;
-- workflows converted into namespaced command TOML files;
+- namespaced command TOML files that point to the command skills;
 - rules, native hooks, and an MCP example;
 - `PLUGIN_CONTENTS.json` with deterministic SHA-256 inventory data.
 
@@ -114,7 +113,7 @@ agy plugin list
 
 ## Primary Antigravity references
 
-- Workspace rules and workflows: <https://codelabs.developers.google.com/antigravity-ide>
+- Workspace rules: <https://codelabs.developers.google.com/antigravity-ide>
 - Workspace skills: <https://codelabs.developers.google.com/antigravity-skills>
 - Workspace MCP: <https://codelabs.developers.google.com/antigravity-cli>
 - Native `PreToolUse` hooks: <https://codelabs.developers.google.com/secure-agentic-coding>

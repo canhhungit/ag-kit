@@ -5,7 +5,7 @@
 <h1 align="center">AG KIT</h1>
 
 <p align="center">
-  Antigravity-first agent engineering kit with rules, skills, specialist agents, workflows, persistent memory, MCP guidance, orchestration, and a native safety hook.
+  Antigravity-first agent engineering kit with rules, skills, slash commands, specialist agents, persistent memory, MCP guidance, orchestration, and a native safety hook.
 </p>
 
 <div align="center">
@@ -27,10 +27,10 @@ AG Kit installs a complete `.agents/` workspace contract. Antigravity is the sup
 
 | Capability | Production implementation |
 | --- | --- |
-| Rules and skill discovery | `.agents/rules/`, `.agents/skills/`, `.agents/workflows/` |
+| Rules and skill discovery | `.agents/rules/`, `.agents/skills/` |
 | Specialist routing | 20 role definitions and intelligent-routing skills |
 | Persistent context | `.agents/memory/` and `context-handoff` guidance |
-| Orchestration | `/coordinate`, `/orchestrate`, Antigravity `/agents` and `/tasks` |
+| Orchestration | `/orchestrate`, Antigravity `/agents` and `/tasks` |
 | MCP | Workspace config plus explicit, backup-aware sync helper |
 | Tool safety | Native `PreToolUse` gate for high-confidence destructive commands |
 | Packaging | Local Antigravity plugin bundle with a SHA-256 content inventory |
@@ -62,7 +62,7 @@ npm install -g @vudovn/ag-kit
 ag-kit init
 ```
 
-Do not add `.agents/` to the project `.gitignore` when Antigravity needs to index rules, skills, or workflows. To keep it local without disabling discovery, add `.agents/` to `.git/info/exclude` instead.
+Do not add `.agents/` to the project `.gitignore` when Antigravity needs to index rules or skills. To keep it local without disabling discovery, add `.agents/` to `.git/info/exclude` instead.
 
 ### Verify the workspace
 
@@ -82,7 +82,7 @@ node .agents/hooks/antigravity-doctor.mjs --strict
 
 After opening the repository as a trusted workspace:
 
-1. Confirm slash commands such as `/plan`, `/coordinate`, and `/orchestrate` are discovered.
+1. Confirm slash commands such as `/debug` and `/orchestrate` are discovered.
 2. Confirm relevant skills are selected from `.agents/skills/`.
 3. Run a normal command such as `npm test` and confirm it is allowed.
 4. Verify the safety hook with a mocked payload rather than executing a destructive command:
@@ -156,7 +156,7 @@ Existing servers with the same name are preserved unless `--force` is supplied. 
 npm run build:antigravity-plugin
 ```
 
-Review `dist/antigravity-plugin/` before local installation. The bundle contains packaged skills, agents, rules, converted workflow commands, the native hook, an MCP example, and `PLUGIN_CONTENTS.json` with SHA-256 entries.
+Review `dist/antigravity-plugin/` before local installation. The bundle contains packaged skills, agents, rules, namespaced commands, the native hook, an MCP example, and `PLUGIN_CONTENTS.json` with SHA-256 entries.
 
 ```bash
 agy plugin install ./dist/antigravity-plugin
@@ -170,30 +170,29 @@ Plugin installation is optional; the repository-native `.agents/` workspace rema
 | Component | Count | Purpose |
 | --- | ---: | --- |
 | Agents | 20 | Domain specialist and orchestration role definitions |
-| Skills | 47 | Progressive domain knowledge and executable validation helpers |
-| Workflows | 13 | Repeatable slash-command procedures |
-| Rules | 6 | Workspace-wide routing, safety, design, and coding constraints |
+| Skills | 110 | Progressive domain knowledge and executable validation helpers |
+| Command skills | 12 of the 110 | Skills invoked as slash commands, such as `/debug` |
+| Rules | 7 | Workspace-wide routing, safety, design, and coding constraints |
 | Memory topics | 4 required topics plus index | Durable project conventions, decisions, preferences, and feedback |
 
-Every agent, skill, workflow, and rule has a SemVer contract. `.agents/manifest.json`, `.agents/manifest.lock.json`, and `.agents/DEPENDENCY_GRAPH.md` make the managed toolkit reproducible and detect drift.
+Every agent, skill, and rule has a SemVer contract. `.agents/manifest.json`, `.agents/manifest.lock.json`, and `.agents/DEPENDENCY_GRAPH.md` make the managed toolkit reproducible and detect drift.
 
 ```bash
 npm run generate:agents
 npm run check:agents
 ```
 
-## Common workflows
+## Common commands
 
 | Command | Purpose |
 | --- | --- |
 | `/brainstorm` | Explore options and architecture before implementation |
-| `/coordinate` | Run separable research or review tasks in parallel, then synthesize |
 | `/create` | Create a feature or application with structured gates |
 | `/debug` | Perform evidence-based root-cause analysis |
 | `/deploy` | Execute production pre-flight checks and deployment workflow |
 | `/enhance` | Safely modify an existing codebase |
-| `/orchestrate` | Plan, obtain approval, delegate to specialists, and verify |
-| `/plan` | Create a detailed implementation plan and checklist |
+| `/orchestrate` | Run parallel research or review, or plan, obtain approval, delegate, and verify |
+| `/plan-writing` | Create a plan file and checklist (`/plan` is Antigravity's own planning mode) |
 | `/preview` | Manage local preview servers |
 | `/remember` | Save durable project information to memory |
 | `/status` | Summarize active work and blockers |

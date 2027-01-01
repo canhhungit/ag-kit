@@ -3,7 +3,7 @@ name: ci-cd-quality-gates
 description: "Design lightweight CI quality gates—lint, test tiers, security scans, and merge policies. Use when setting up or improving pipelines without tying to one stack only."
 allowed-tools: Read, Glob, Grep
 when_to_use: "Design lightweight CI quality gates—lint, test tiers, security scans, and merge policies. Use when setting up or improving pipelines without tying to one stack only."
-version: 1.0.1
+version: 1.0.2
 ---
 
 # CI/CD quality gates
@@ -44,4 +44,4 @@ version: 1.0.1
 
 ## Related
 
-`verify-changes`, `deployment-procedures`, `test-failure-triage`, `api-security-testing`
+`verify`, `deploy`, `test-failure-triage`, `api-security-testing`

@@ -1,17 +1,30 @@
 ---
 name: plan-writing
-description: Structured task planning with clear breakdowns, dependencies, and verification criteria. Use when implementing features, refactoring, or any multi-step work.
-when_to_use: "When creating structured task plans, breaking down features into tasks, or defining verification criteria. Use with /plan workflow."
-allowed-tools: Read, Glob, Grep
-version: 1.0.0
+description: "Create a short, verifiable task plan file with clear breakdown, dependencies, and done criteria. Planning only, no code."
+when_to_use: "When planning a feature, refactor, or other multi-step work, defining verification criteria, or when /plan-writing is invoked. NOT for implementing."
+allowed-tools: Read, Write, Glob, Grep
+version: 2.0.0
+requires_agents: project-planner
+requires_skills: architecture, brainstorm
+artifact_outputs: implementation-plan
 ---
 
-# Plan Writing
+# Plan Writing — Task Planning
 
 > Source: obra/superpowers
 
 ## Overview
 This skill provides a framework for breaking down work into clear, actionable tasks with verification criteria.
+
+## Running /plan-writing
+
+Treat any text typed after `/plan-writing` as the request. Antigravity reserves `/plan` for its own planning mode, so this skill uses a separate name.
+
+1. **No code.** This skill produces a plan file only.
+2. Use the `project-planner` agent: run its context check and Socratic Gate first, and ask only what changes the plan.
+3. Write `{task-slug}.md` in the project root: 2-3 key words, lowercase, hyphenated, 30 characters at most ("e-commerce cart" -> `ecommerce-cart.md`).
+4. Include task breakdown, agent assignments, and a final verification checklist.
+5. Report the exact file name, then stop and wait for approval. Suggest `/create` for a new app or `/enhance` for an existing one.
 
 ## Task Breakdown Principles
 

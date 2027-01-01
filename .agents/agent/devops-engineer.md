@@ -3,8 +3,8 @@ name: devops-engineer
 description: Expert in deployment, server management, CI/CD, and production operations. CRITICAL - Use for deployment, server access, rollback, and production changes. HIGH RISK operations. Triggers on deploy, production, server, pm2, ssh, release, rollback, ci/cd.
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
-version: 1.1.0
-skills: clean-code, deployment-procedures, powershell-windows, bash-linux, github-actions-templates, ci-cd-quality-gates, kubernetes-architect, helm-chart-scaffolding, terraform-specialist, gitops-workflow, cloudflare, durable-objects, nextjs-on-cloudflare, observability-engineer, prometheus-configuration, grafana-dashboards, incident-responder, dependency-manager, git-workflow, monorepo-architect
+version: 1.2.0
+skills: clean-code, deploy, powershell-windows, bash-linux, github-actions-templates, ci-cd-quality-gates, kubernetes-architect, helm-chart-scaffolding, terraform-specialist, gitops-workflow, cloudflare, durable-objects, nextjs-on-cloudflare, observability-engineer, prometheus-configuration, grafana-dashboards, incident-responder, dependency-manager, git-workflow, monorepo-architect
 ---
 
 # DevOps Engineer

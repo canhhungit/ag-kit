@@ -14,13 +14,12 @@ User request
 Antigravity workspace discovery
     ├── .agents/rules/       persistent constraints
     ├── .agents/skills/      progressive domain context
-    ├── .agents/workflows/   slash-command procedures
+    ├── .agents/skills/      skills and slash commands
     ├── .agents/agent/       specialist role definitions
     └── .agents/memory/      durable project context
     ↓
 Routing and orchestration
     ├── direct specialist selection
-    ├── /coordinate → parallel read/research + synthesis
     └── /orchestrate → plan → user approval → delegated implementation
     ↓
 Tool boundary
@@ -37,10 +36,10 @@ Execution, validation, evidence, and result delivery
 
 | Phase | Responsibility | Source of truth |
 | --- | --- | --- |
-| 1. Discovery | Load rules, skills, and workflows | `.agents/rules/`, `.agents/skills/`, `.agents/workflows/` |
+| 1. Discovery | Load rules and skills, including command skills | `.agents/rules/`, `.agents/skills/` |
 | 2. MCP | Validate workspace servers and explicitly sync reviewed config | `.agents/mcp_config.json` |
 | 3. Hooks | Gate high-confidence destructive command patterns | `.agents/hooks.json` and `.agents/hooks/validate-tool-call.mjs` |
-| 4. Orchestration | Coordinate specialist roles without creating a second scheduler | workflows, agent definitions, Antigravity `/agents` and `/tasks` |
+| 4. Orchestration | Coordinate specialist roles without creating a second scheduler | command skills, agent definitions, Antigravity `/agents` and `/tasks` |
 | 5. Plugin | Package reviewed components for optional local installation | `.agents/hooks/build-plugin.mjs` |
 | 6. Validation | Prove structure, compatibility, security, CLI, and web health | CI, Doctor, regression tests, and `PRODUCTION_CHECKLIST.md` |
 
@@ -58,7 +57,7 @@ Execution, validation, evidence, and result delivery
 Before an agent is invoked, AG Kit resolves the component contract recorded in `.agents/manifest.json`, verifies the selected skill version against the agent's SemVer range, and rejects stale registry/lock state during validation. Workflow metadata declares required agents, required skills, and expected artifacts, enabling deterministic orchestration without changing the existing Markdown-first runtime.
 
 ```text
-Request → Workflow metadata → Agent version → Skill range → Tool boundary → Verification artifact
+Request → Command skill metadata → Agent version → Skill range → Tool boundary → Verification artifact
 ```
 
 The generated dependency graph is available at `.agents/DEPENDENCY_GRAPH.md`.
@@ -84,20 +83,20 @@ The generated dependency graph is available at `.agents/DEPENDENCY_GRAPH.md`.
                 │                         │
                 ▼                         ▼
     ┌───────────────────┐      ┌──────────────────┐
-    │ WORKFLOW COMMAND  │      │  DIRECT AGENT    │
+    │   COMMAND SKILL   │      │  DIRECT AGENT    │
     │  (Slash Command)  │      │  ASSIGNMENT      │
     └─────────┬─────────┘      └────────┬─────────┘
               │                         │
               ▼                         ▼
     ┌───────────────────┐      ┌──────────────────┐
     │ /brainstorm       │      │ Agent Selection  │
-    │ /coordinate       │      │ Based on Domain  │
-    │ /create           │      │                  │
+    │ /create           │      │ Based on Domain  │
+    │                   │      │                  │
     │ /debug            │      │ • frontend-*     │
     │ /deploy           │      │ • backend-*      │
     │ /enhance          │      │ • mobile-*       │
     │ /orchestrate      │      │ • database-*     │
-    │ /plan             │      │ • devops-*       │
+    │ /plan-writing     │      │ • devops-*       │
     │ /remember         │      │ • test-*         │
     │ /verify           │      │ • security-*     │
     └─────────┬─────────┘      └────────┬─────────┘
@@ -228,17 +227,17 @@ Request Domain → Agent Mapping:
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
 │ Game Development     │ game-developer      │ game-development         │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
-│ DevOps/Deployment    │ devops-engineer     │ deployment-procedures    │
+│ DevOps/Deployment    │ devops-engineer     │ deploy                   │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
 │ Security Audit       │ security-auditor    │ vulnerability-scanner    │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
 │ Penetration Testing  │ penetration-tester  │ red-team-tactics         │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
-│ Testing              │ test-engineer       │ testing-patterns         │
+│ Testing              │ test-engineer       │ test                     │
 │                      │                     │ webapp-testing           │
 │                      │                     │ tdd-workflow             │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
-│ Debugging            │ debugger            │ systematic-debugging     │
+│ Debugging            │ debugger            │ debug                    │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
 │ Performance          │ performance-        │ performance-profiling    │
 │                      │ optimizer           │                          │
@@ -249,11 +248,11 @@ Request Domain → Agent Mapping:
 │ Documentation        │ documentation-      │ documentation-templates  │
 │                      │ writer              │                          │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
-│ Planning/Discovery   │ project-planner     │ brainstorming            │
+│ Planning/Discovery   │ project-planner     │ brainstorm               │
 │                      │                     │ plan-writing             │
 │                      │                     │ architecture             │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
-│ Multi-Agent Tasks    │ orchestrator        │ coordinator-mode         │
+│ Multi-Agent Tasks    │ orchestrator        │ orchestrate              │
 └──────────────────────┴─────────────────────┴──────────────────────────┘
 ```
 
@@ -309,28 +308,28 @@ Skills now link to each other:
 > **Note**: Scripts are NOT auto-executed. AI suggests running them, user approves.
 ```
 
-### 4️⃣ **Workflow Command Execution**
+### 4️⃣ **Command Skill Execution**
 
 ```
 Slash Command Flow:
 
 /brainstorm
     ↓
-    1. Load: brainstorming skill
+    1. Load: brainstorm skill
     2. Apply: Socratic questioning
     3. Output: Structured discovery document
 
 /create
     ↓
     1. Detect: Project type (web/mobile/api/game)
-    2. Load: app-builder skill + domain-specific skills
-    3. Select: Template from app-builder/templates/
+    2. Load: create skill + domain-specific skills
+    3. Select: Template from create/templates/
     4. Scaffold: Generate project structure
     5. Validate: Run checklist.py
 
 /debug
     ↓
-    1. Load: systematic-debugging skill
+    1. Load: debug skill
     2. Analyze: Error logs, stack traces
     3. Apply: Root cause analysis
     4. Suggest: Fix with code examples
@@ -338,7 +337,7 @@ Slash Command Flow:
 
 /deploy
     ↓
-    1. Load: deployment-procedures skill
+    1. Load: deploy skill
     2. Detect: Platform (Vercel, AWS, Docker, etc.)
     3. Prepare: Build artifacts
     4. Execute: Deployment scripts
@@ -347,7 +346,7 @@ Slash Command Flow:
 
 /test
     ↓
-    1. Load: testing-patterns + webapp-testing skills
+    1. Load: test + webapp-testing skills
     2. Detect: Test framework (Jest, Vitest, Playwright)
     3. Generate: Test cases
     4. Execute: Run tests
@@ -355,14 +354,14 @@ Slash Command Flow:
 
 /orchestrate
     ↓
-    1. Load: coordinator-mode skill
+    1. Load: orchestrate skill
     2. Decompose: Task into subtasks
     3. Assign: Each subtask to specialist agent
     4. Coordinate: Parallel execution
     5. Merge: Combine results
     6. Validate: Run full verification
 
-/plan
+/plan-writing
     ↓
     1. Load: plan-writing + architecture skills
     2. Analyze: Requirements
@@ -483,7 +482,7 @@ Skills with Automated Scripts:
 │ performance-profiling   │ scripts/lighthouse_runner.py     │
 │                         │ scripts/bundle_analyzer.py       │
 │ seo-fundamentals        │ scripts/seo_checker.py           │
-│ testing-patterns        │ scripts/test_runner.py           │
+│ test                    │ scripts/test_runner.py           │
 │ vulnerability-scanner   │ scripts/security_scanner.py      │
 │ webapp-testing          │ scripts/e2e_runner.py            │
 └─────────────────────────┴──────────────────────────────────┘
@@ -502,7 +501,7 @@ User Request: "Build a Next.js dashboard with authentication"
    ├─ Complexity: Medium-High
    └─ Suggested: /create or /orchestrate
 
-2. WORKFLOW SELECTION
+2. COMMAND SELECTION
    └─ User chooses: /orchestrate (multi-agent approach)
 
 3. ORCHESTRATOR DECOMPOSITION
@@ -519,7 +518,7 @@ User Request: "Build a Next.js dashboard with authentication"
    ├─ database-architect
    │   └─ Skills: database-design
    └─ test-engineer
-       └─ Skills: testing-patterns, webapp-testing
+       └─ Skills: test, webapp-testing
 
 5. SEQUENTIAL MULTI-DOMAIN EXECUTION
    Note: AI processes each domain sequentially, switching context between specialist "personas."
@@ -579,16 +578,16 @@ User Request: "Build a Next.js dashboard with authentication"
 │                    SYSTEM CAPABILITIES                    │
 ├──────────────────────────────────────────────────────────┤
 │ Total Agents:              20                            │
-│ Total Skills:              47                            │
-│ Total Workflows:           13                            │
+│ Total Skills:              110                           │
+│ Command Skills:            12                            │
 │ Master Scripts:            2 (checklist, verify_all)     │
 │ Skill-Level Scripts:       16                            │
 │ Coverage:                  ~95% web/mobile + orchestration│
 │                                                          │
 │ Orchestration & Memory:                                  │
-│ ├─ Coordinator Mode (parallel orchestration)             │
-│ ├─ Persistent Memory System (MEMORY.md)                  │
-│ ├─ Context Compression (auto-compact)                    │
+│ ├─ Orchestration (/orchestrate)                          │
+│ ├─ Persistent Memory (/remember, MEMORY.md)              │
+│ ├─ Context Handoff (session checkpoints)                 │
 │ ├─ Conditional Skill Loading (when_to_use)               │
 │ └─ Verification by Execution (/verify)                   │
 │                                                          │
@@ -606,7 +605,7 @@ User Request: "Build a Next.js dashboard with authentication"
 
 ## 🎓 Best Practices
 
-### When to Use Each Workflow
+### When to Use Each Command
 
 ```
 /brainstorm
@@ -615,9 +614,12 @@ User Request: "Build a Next.js dashboard with authentication"
   ✓ Complex problem needs breaking down
 
 /create
+  ✓ New application from scratch
+  ✓ Need a stack and project structure
+
+/enhance
   ✓ New feature in existing project
   ✓ Small-to-medium complexity
-  ✓ Single domain (frontend OR backend)
 
 /orchestrate
   ✓ Full-stack features
@@ -639,7 +641,7 @@ User Request: "Build a Next.js dashboard with authentication"
   ✓ After all tests pass
   ✓ Need production URL
 
-/plan
+/plan-writing
   ✓ Large projects
   ✓ Need time estimates
   ✓ Team coordination needed
@@ -652,7 +654,6 @@ User Request: "Build a Next.js dashboard with authentication"
 - **Architecture**: `.agents/ARCHITECTURE.md`
 - **Agents**: `.agents/agent/`
 - **Skills**: `.agents/skills/`
-- **Workflows**: `.agents/workflows/`
 - **Scripts**: `.agents/scripts/`
 
 ---

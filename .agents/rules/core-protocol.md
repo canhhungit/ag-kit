@@ -1,6 +1,6 @@
 ---
 name: core-protocol
-version: 1.0.0
+version: 1.0.1
 priority: P0
 trigger: always_on
 ---
@@ -32,7 +32,7 @@ Agent activated → Check frontmatter "skills:" → **Select ONLY the skills mat
 ```
 
 - List multiple skills together: `📚 Using skills: @frontend-design + @design-spec...`
-- Announce on-demand skills too (e.g. a companion skill pulled from a hub, or `app-builder` for a new app), not just frontmatter ones.
+- Announce on-demand skills too (e.g. a companion skill pulled from a hub, or `create` for a new app), not just frontmatter ones.
 - ❌ Applying a skill without announcing it = **USER CANNOT VERIFY THE SKILL WAS USED**.
 
 ### 2. Enforcement Protocol

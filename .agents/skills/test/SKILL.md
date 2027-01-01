@@ -1,14 +1,35 @@
 ---
-name: testing-patterns
-description: Testing patterns and principles. Unit, integration, mocking strategies.
-when_to_use: "When writing unit tests, integration tests, choosing testing frameworks, or implementing mocking strategies."
+name: test
+description: "Generate, run, and review tests: unit and integration strategy, mocking, test data, coverage, and clear failure reports."
+when_to_use: "When writing or running tests, choosing a testing framework, mocking dependencies, checking coverage, or when /test is invoked."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-version: 1.0.0
+version: 2.0.0
+requires_agents: test-engineer
+requires_skills: verify
+artifact_outputs: test-report
 ---
 
-# Testing Patterns
+# Test — Generate and Run Tests
 
-> Principles for reliable test suites.
+> Principles and commands for reliable test suites.
+
+## Running /test
+
+| Input | Action |
+|-------|--------|
+| `/test` | Run all tests |
+| `/test <file or feature>` | Generate tests for that target, then run them |
+| `/test coverage` | Report coverage |
+| `/test watch` | Run in watch mode until the user stops it |
+
+To generate tests:
+
+1. Identify behavior, edge cases, error cases, and dependencies to mock.
+2. Follow the project's test framework and existing test patterns.
+3. Cover the happy path, errors, and edge cases; add integration tests when units alone are not enough.
+4. Run the tests and report real results, including every failure with expected vs received values.
+
+See `references/examples.md` for report layouts and a unit test example. Use `webapp-testing` for browser E2E tests.
 
 ---
 

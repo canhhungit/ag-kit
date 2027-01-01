@@ -72,8 +72,7 @@ export default function InstallationContent() {
         <pre className="p-4 rounded-lg bg-code overflow-x-auto mb-4 text-sm font-mono text-code-foreground">
 {`.agents/
 ├── agent/           # 20 Specialist Agents
-├── skills/          # 47 Skills
-├── workflows/       # 13 Slash Commands
+├── skills/          # Skills, including 12 slash commands
 ├── rules/           # Workspace Rules
 └── ARCHITECTURE.md  # Full documentation`}
         </pre>
@@ -92,7 +91,7 @@ export default function InstallationContent() {
             </p>
           </div>
           <div className="p-4 rounded-lg border border-border">
-            <h3 className="font-semibold text-foreground mb-2">workflows/</h3>
+            <h3 className="font-semibold text-foreground mb-2">skills/ (/command)</h3>
             <p className="text-sm text-muted-foreground">
               {t.installPage.workflowsDirDesc}
             </p>

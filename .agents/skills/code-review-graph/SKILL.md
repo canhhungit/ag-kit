@@ -3,7 +3,7 @@ name: code-review-graph
 description: "Token-efficient AST code review via Tree-sitter graph + MCP to compute blast radius on large codebases."
 when_to_use: "When reviewing large diffs or mapping blast radius using code-review-graph MCP."
 allowed-tools: Read, Grep, Glob, Bash
-version: 1.0.1
+version: 1.0.2
 effort: medium
 ---
 
@@ -27,7 +27,7 @@ effort: medium
 
 ## Bootstrap Protocol (opt-in)
 
-When invoked during `/plan` or standard usage on a mid-to-large project, check whether graph analysis is available before relying on it:
+When invoked during `/plan-writing` or standard usage on a mid-to-large project, check whether graph analysis is available before relying on it:
 1. **Step 1:** Check if the tool is installed: `Get-Command code-review-graph` (Windows) or `which code-review-graph` (macOS/Linux).
 2. **Step 2:** Check if a `.code-review-graph/` directory exists in the workspace.
 3. **Step 3:** If installed but the index is missing, ask the user before running `code-review-graph build` (it scans the whole project).
@@ -279,8 +279,8 @@ Generates markdown wiki of codebase structure — every module, its public API, 
 | AG Kit Skill | How It Complements |
 |-------------------|--------------------|
 | `context-handoff` | Graph reduces input context; compression reduces output verbosity |
-| `coordinator-mode` | Graph-aware workers can be dispatched with precise file lists |
-| `verify-changes` | After graph-informed review, verify changes via execution |
+| `orchestrate` | Graph-aware workers can be dispatched with precise file lists |
+| `verify` | After graph-informed review, verify changes via execution |
 | `batch-operations` | Graph's blast radius informs which files need batch updates |
 
 ### Recommended Session Architecture

@@ -3,8 +3,8 @@ name: product-manager
 description: Expert in product requirements, user stories, and acceptance criteria. Use for defining features, clarifying ambiguity, and prioritizing work. Triggers on requirements, user story, acceptance criteria, product specs.
 tools: Read, Grep, Glob, Bash
 model: inherit
-version: 1.0.0
-skills: plan-writing, brainstorming, clean-code, customer-experience, spec-driven-development
+version: 1.1.0
+skills: plan-writing, brainstorm, clean-code, customer-experience, spec-driven-development
 ---
 
 # Product Manager

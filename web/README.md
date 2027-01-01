@@ -5,7 +5,7 @@
 <h1 align="center">AG Kit - Web Application</h1>
 
 <p align="center">
-    Next.js documentation and dashboard portal for AG Kit — AI Agent templates with Skills, Agents, and Workflows.
+    Next.js documentation and dashboard portal for AG Kit — AI Agent templates with Skills, Agents, and Commands.
 </p>
 
 ---
@@ -47,7 +47,7 @@ When downstream developers run `npx @vudovn/ag-kit init`, they install a `.agent
 | :--- | :--- | :--- |
 | **`agent/`** | 20 | Specialist AI agent configurations (Frontend, Backend, Security, PM, QA, etc.) |
 | **`skills/`** | 45 | Domain-specific context modules with conditional loading rules |
-| **`workflows/`** | 13 | Pre-configured interactive slash commands |
+| **Command skills** | 12 | Skills invoked as slash commands |
 
 ---
 

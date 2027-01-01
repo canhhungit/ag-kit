@@ -125,7 +125,7 @@ export const landingEn: LandingDictionary = {
     items: [
       "20 Agents",
       "47 Skills",
-      "13 Workflows",
+      "12 Workflows",
       "CLI",
       "Merge-safe",
       "Open source",
@@ -210,7 +210,7 @@ export const landingEn: LandingDictionary = {
           "Explore multiple approaches with pros, cons, and tradeoffs before writing code.",
       },
       {
-        title: "/plan",
+        title: "/plan-writing",
         description:
           "Break features into tasks, dependencies, and verification criteria.",
       },
@@ -398,7 +398,7 @@ export const landingVi: LandingDictionary = {
     items: [
       "20 Agent",
       "47 Kỹ năng",
-      "13 Quy trình",
+      "12 Quy trình",
       "CLI",
       "Cập nhật an toàn",
       "Mã nguồn mở",
@@ -484,7 +484,7 @@ export const landingVi: LandingDictionary = {
           "Khám phá nhiều hướng tiếp cận với ưu, nhược điểm trước khi viết code.",
       },
       {
-        title: "/plan",
+        title: "/plan-writing",
         description:
           "Chia tính năng thành task, phụ thuộc và tiêu chí kiểm chứng.",
       },
@@ -673,7 +673,7 @@ export const landingZh: LandingDictionary = {
   },
   stack: {
     title: "一站式工具包",
-    items: ["20 个 Agent", "47 项技能", "13 个工作流", "CLI", "安全更新", "开源"],
+    items: ["20 个 Agent", "47 项技能", "12 个工作流", "CLI", "安全更新", "开源"],
   },
   sponsored: {
     ...landingEn.sponsored,
@@ -771,7 +771,7 @@ export const landingZh: LandingDictionary = {
         description: "在写代码前探索多种方案的优缺点与权衡。",
       },
       {
-        title: "/plan",
+        title: "/plan-writing",
         description: "把功能拆解为任务、依赖与验证标准。",
       },
       {
@@ -892,7 +892,7 @@ export const landingJa: LandingDictionary = {
     items: [
       "20 Agents",
       "47 Skills",
-      "13 Workflows",
+      "12 Workflows",
       "CLI",
       "安全な更新",
       "オープンソース",
@@ -994,7 +994,7 @@ export const landingJa: LandingDictionary = {
         description: "コードを書く前に複数のアプローチを長所・短所とともに検討。",
       },
       {
-        title: "/plan",
+        title: "/plan-writing",
         description: "機能をタスク・依存関係・検証基準に分解。",
       },
       {

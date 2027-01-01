@@ -5,7 +5,7 @@
 <h1 align="center">AG KIT</h1>
 
 <p align="center">
-  Bộ công cụ kỹ nghệ AI Agent ưu tiên Antigravity, gồm rules, skills, agent chuyên môn, workflows, bộ nhớ dài hạn, hướng dẫn MCP, điều phối và native safety hook.
+  Bộ công cụ kỹ nghệ AI Agent ưu tiên Antigravity, gồm rules, skills, slash command, agent chuyên môn, bộ nhớ dài hạn, hướng dẫn MCP, điều phối và native safety hook.
 </p>
 
 <div align="center">
@@ -27,10 +27,10 @@ AG Kit cài một workspace contract hoàn chỉnh trong `.agents/`. Antigravity
 
 | Năng lực | Cách triển khai production |
 | --- | --- |
-| Khám phá rules và skills | `.agents/rules/`, `.agents/skills/`, `.agents/workflows/` |
+| Khám phá rules và skills | `.agents/rules/`, `.agents/skills/` |
 | Điều hướng chuyên gia | 20 agent chuyên môn và intelligent-routing skills |
 | Ngữ cảnh dài hạn | `.agents/memory/` và hướng dẫn context compression |
-| Điều phối | `/coordinate`, `/orchestrate`, `/agents` và `/tasks` của Antigravity |
+| Điều phối | `/orchestrate`, `/agents` và `/tasks` của Antigravity |
 | MCP | Cấu hình workspace cùng công cụ đồng bộ có review và backup |
 | An toàn tool | Native `PreToolUse` gate cho các lệnh phá hủy có độ chắc chắn cao |
 | Đóng gói | Plugin bundle cục bộ kèm inventory SHA-256 |
@@ -62,7 +62,7 @@ npm install -g @vudovn/ag-kit
 ag-kit init
 ```
 
-Không thêm `.agents/` vào `.gitignore` khi cần Antigravity index rules, skills và workflows. Để giữ thư mục này ở local mà không tắt discovery, thêm `.agents/` vào `.git/info/exclude`.
+Không thêm `.agents/` vào `.gitignore` khi cần Antigravity index rules và skills. Để giữ thư mục này ở local mà không tắt discovery, thêm `.agents/` vào `.git/info/exclude`.
 
 ### Kiểm tra workspace
 
@@ -82,7 +82,7 @@ node .agents/hooks/antigravity-doctor.mjs --strict
 
 Sau khi mở repository dưới dạng trusted workspace:
 
-1. Xác nhận các slash command như `/plan`, `/coordinate`, `/orchestrate` được nhận diện.
+1. Xác nhận các slash command như `/debug`, `/orchestrate` được nhận diện.
 2. Xác nhận skill phù hợp được chọn từ `.agents/skills/`.
 3. Chạy một lệnh bình thường như `npm test` và kiểm tra lệnh được cho phép.
 4. Kiểm tra safety hook bằng payload giả lập, không chạy lệnh phá hủy thật:
@@ -156,7 +156,7 @@ Server trùng tên được giữ nguyên trừ khi dùng `--force`. Công cụ 
 npm run build:antigravity-plugin
 ```
 
-Review `dist/antigravity-plugin/` trước khi cài. Bundle gồm skills, agents, rules, workflow commands đã chuyển đổi, native hook, MCP example và `PLUGIN_CONTENTS.json` chứa SHA-256.
+Review `dist/antigravity-plugin/` trước khi cài. Bundle gồm skills, agents, rules, các lệnh có namespace, native hook, MCP example và `PLUGIN_CONTENTS.json` chứa SHA-256.
 
 ```bash
 agy plugin install ./dist/antigravity-plugin
@@ -170,30 +170,29 @@ Cài plugin là tùy chọn; `.agents/` trong repository vẫn là source of tru
 | Thành phần | Số lượng | Mục đích |
 | --- | ---: | --- |
 | Agents | 20 | Vai trò chuyên môn và điều phối |
-| Skills | 47 | Tri thức domain tải theo nhu cầu và helper có thể chạy |
-| Workflows | 13 | Quy trình slash command lặp lại được |
-| Rules | 6 | Ràng buộc routing, safety, design và coding toàn workspace |
+| Skills | 110 | Tri thức domain tải theo nhu cầu và helper có thể chạy |
+| Skill dạng lệnh | 12 trong 110 | Skill gọi bằng slash command, ví dụ `/debug` |
+| Rules | 7 | Ràng buộc routing, safety, design và coding toàn workspace |
 | Memory topics | 4 topic bắt buộc cùng index | Quy ước, quyết định, preference và feedback dài hạn |
 
-Mỗi agent, skill, workflow và rule có hợp đồng SemVer. `.agents/manifest.json`, `.agents/manifest.lock.json` và `.agents/DEPENDENCY_GRAPH.md` giúp toolkit có thể tái tạo và phát hiện drift.
+Mỗi agent, skill và rule có hợp đồng SemVer. `.agents/manifest.json`, `.agents/manifest.lock.json` và `.agents/DEPENDENCY_GRAPH.md` giúp toolkit có thể tái tạo và phát hiện drift.
 
 ```bash
 npm run generate:agents
 npm run check:agents
 ```
 
-## Workflows thường dùng
+## Lệnh thường dùng
 
 | Lệnh | Mục đích |
 | --- | --- |
 | `/brainstorm` | Phân tích phương án và kiến trúc trước khi code |
-| `/coordinate` | Chạy song song các tác vụ research/review có thể tách rời rồi tổng hợp |
 | `/create` | Tạo tính năng hoặc ứng dụng theo các gate có cấu trúc |
 | `/debug` | Phân tích nguyên nhân gốc dựa trên bằng chứng |
 | `/deploy` | Thực hiện pre-flight và quy trình triển khai production |
 | `/enhance` | Thay đổi codebase hiện tại một cách an toàn |
-| `/orchestrate` | Lập kế hoạch, xin phê duyệt, giao việc và verify |
-| `/plan` | Tạo kế hoạch và checklist triển khai |
+| `/orchestrate` | Chạy song song research/review, hoặc lập kế hoạch, xin phê duyệt, giao việc và verify |
+| `/plan-writing` | Tạo file kế hoạch và checklist (`/plan` là chế độ lập kế hoạch có sẵn của Antigravity) |
 | `/preview` | Quản lý preview server cục bộ |
 | `/remember` | Lưu thông tin bền vững vào memory |
 | `/status` | Tóm tắt công việc và blocker |

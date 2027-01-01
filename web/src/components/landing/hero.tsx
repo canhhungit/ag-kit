@@ -63,7 +63,7 @@ export function LandingHero() {
                 {"\n"}
                 <span className="text-muted-foreground">
                   ✓ Downloaded toolkit
-                  {"\n"}✓ Installed .agents (skills, agents, workflows)
+                  {"\n"}✓ Installed .agents (skills, agents, rules)
                   {"\n"}✓ Wrote managed-file manifest
                 </span>
                 {"\n\n"}

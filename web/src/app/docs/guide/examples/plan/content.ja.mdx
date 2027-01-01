@@ -2,11 +2,11 @@ import { Callout, StepList, Step, Terminal, TerminalLine, TerminalBlock, ProTips
 
 # プロジェクトの計画
 
-`/plan` ワークフローで、コードを書く前に詳細な実装計画を作成しましょう。
+`/plan-writing` ワークフローで、コードを書く前に詳細な実装計画を作成しましょう。
 
 ## 概要
 
-`/plan` コマンドは**計画専用モード**を起動します。
+`/plan-writing` コマンドは**計画専用モード**を起動します。
 `project-planner` エージェントを使い、コードを一切書かずに詳細な計画ファイルを作成します。
 
 <Callout type="info">
@@ -20,7 +20,7 @@ import { Callout, StepList, Step, Terminal, TerminalLine, TerminalBlock, ProTips
     何を作りたいかを planner に伝えます。
 
     ```bash
-    /plan e-commerce site with cart and checkout
+    /plan-writing e-commerce site with cart and checkout
     ```
   </Step>
   <Step number={2} title="ソクラテス式の質問">
@@ -34,7 +34,7 @@ import { Callout, StepList, Step, Terminal, TerminalLine, TerminalBlock, ProTips
 ## セッション例
 
 <Terminal>
-  <TerminalLine type="user">/plan SaaS dashboard with analytics</TerminalLine>
+  <TerminalLine type="user">/plan-writing SaaS dashboard with analytics</TerminalLine>
 
   <TerminalBlock>
     <TerminalLine type="agent">**確認のための質問：**</TerminalLine>
@@ -67,5 +67,5 @@ import { Callout, StepList, Step, Terminal, TerminalLine, TerminalBlock, ProTips
 
 ## 次のステップ
 
-- 次の大きな機能で `/plan` を実行しましょう
+- 次の大きな機能で `/plan-writing` を実行しましょう
 - 計画の後は、[アプリの作成](/docs/guide/examples/create)で実装しましょう

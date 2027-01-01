@@ -1,15 +1,37 @@
 ---
-name: deployment-procedures
-description: "Production deployment and server operations: safe release workflow, launch checklist, rollback, zero-downtime strategies, process management, and scaling."
-when_to_use: "When deploying to production, preparing a launch or risky rollout, planning rollback, managing servers and processes (PM2, systemd), or planning scaling. Use with /deploy workflow."
+name: deploy
+description: "Production deployment and server operations: pre-flight checks, approval gate, rollout, rollback, zero-downtime strategies, process management, and scaling."
+when_to_use: "When deploying, preparing a launch or risky rollout, planning rollback, managing servers and processes (PM2, systemd), planning scaling, or when /deploy is invoked. Never deploy without explicit user approval."
 allowed-tools: Read, Glob, Grep, Bash
-version: 1.1.0
+version: 2.0.0
+requires_agents: devops-engineer
+requires_skills: verify
+artifact_outputs: deployment-plan, deployment-report, rollback-plan
 ---
 
-# Deployment Procedures
+# Deploy — Production Releases & Server Operations
 
 > Deployment principles and decision-making for safe production releases.
 > **Learn to THINK, not memorize scripts.**
+
+---
+
+## 🔴 Running /deploy
+
+| Input | Action |
+|-------|--------|
+| `/deploy` | Ask for the target environment, then run the steps below |
+| `/deploy check` | Run pre-deployment checks only; change nothing |
+| `/deploy preview` | Deploy to preview or staging |
+| `/deploy production` | Deploy to production |
+| `/deploy rollback` | Return to the previous version |
+
+**Approval gate.** Loading this skill is never permission to deploy. Before any deploy or rollback, show the target environment, version, command, and rollback plan, then wait for an explicit yes in this conversation. Reading or planning needs no approval.
+
+1. Run the pre-deployment checks with the project's own commands (type check, lint, tests, dependency audit, secret scan). Stop on failure.
+2. Build, then ask for approval.
+3. Deploy, then check health, logs, and key flows.
+4. Report success or failure with the layouts in `references/reports.md`. Never report healthy without checking.
 
 ---
 
@@ -26,6 +48,7 @@ This skill teaches **deployment principles**, not bash scripts to copy.
 | File | When to read |
 |------|--------------|
 | `references/launch-checklist.md` | Feature launches, flags, staged rollout, and post-launch follow-up |
+| `references/reports.md` | Reporting a finished or failed deployment |
 | `references/server-operations.md` | Process management, logs, health checks, scaling, and server security |
 
 ---
@@ -60,6 +83,8 @@ What are you deploying?
 | **VPS + PM2** | SSH + manual steps |
 | **Docker** | Image push + orchestration |
 | **Kubernetes** | kubectl apply |
+
+Typical commands: `vercel --prod`, `railway up`, `fly deploy`, `docker compose up -d`. Prefer the deploy command the project already documents.
 
 ---
 

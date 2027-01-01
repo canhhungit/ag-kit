@@ -3,7 +3,7 @@ name: doubt-driven-review
 description: "Adversarial fresh-context review to challenge assumptions, hidden edge cases, and high-blast-radius production or security changes."
 allowed-tools: Read, Glob, Grep
 when_to_use: "When reviewing high-risk production, security, or architectural changes before merging."
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Doubt-driven review
@@ -43,4 +43,4 @@ Offer a fresh-context subagent or second-model review for high stakes; user deci
 
 ## Related
 
-`verify-changes`, `tdd-workflow` (RED step as behavioral doubt), `code-review-checklist` (post-hoc PR)
+`verify`, `tdd-workflow` (RED step as behavioral doubt), `code-review-checklist` (post-hoc PR)

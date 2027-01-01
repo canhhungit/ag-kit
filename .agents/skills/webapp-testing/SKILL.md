@@ -1,9 +1,9 @@
 ---
 name: webapp-testing
 description: Web application testing principles. E2E, Playwright, deep audit strategies.
-when_to_use: "When writing E2E tests with Playwright, performing deep web app audits, or testing user flows. Use with /test workflow."
+when_to_use: "When writing E2E tests with Playwright, performing deep web app audits, or testing user flows. Pairs with the test skill."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Web App Testing
